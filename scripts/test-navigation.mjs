@@ -90,6 +90,16 @@ test("the old page stays painted during a slow fetch and the document survives t
   assert.equal(await page.locator('meta[property="article:published_time"]').count(), 0);
 });
 
+test("the shared stylesheet stays loaded on the Projects round trip", async t => {
+  const page = await homepage(t);
+  const css = await page.locator('link[href="/styles.css"]').evaluateHandle(link => link.sheet);
+  for (const [path, heading] of [["/projects", "All Projects"], ["/", "I build software"]]) {
+    await page.locator(`a[href="${path}"]`).click();
+    await settle(page, path, heading);
+    assert.ok(await css.evaluate(sheet => [...document.styleSheets].includes(sheet)));
+  }
+});
+
 test("failed Back reloads the selected page without losing Forward or leaving manual restoration", async t => {
   const page = await homepage(t);
   await page.locator('a[href="/projects"]').click();

@@ -24,7 +24,7 @@
   ],
   "headers": [
     {
-      "source": "/static/(.*)\\.(js|png|svg|ico|webp|woff2)",
+      "source": "/static/(.*)\\.(png|svg|ico|webp|woff2)",
       "headers": [
         {
           "key": "Cache-Control",
@@ -33,7 +33,7 @@
       ]
     },
     {
-      "source": "/(.*)\\.pdf",
+      "source": "/(.*)\\.(css|js|pdf)",
       "headers": [
         {
           "key": "Cache-Control",
