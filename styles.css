@@ -997,7 +997,7 @@ a:focus-visible {
 .portfolio-media-tensorstax > .portfolio-brand-logo { width: 17.6%; }
 .portfolio-media-acm-hack > .portfolio-brand-logo { width: 31%; }
 
-:is(.portfolio-media-meta, .portfolio-media-bonterra, .portfolio-media-todd, .portfolio-media-tensorstax, .portfolio-media-exploretech) > .portfolio-brand-logo {
+:is(.portfolio-media-meta, .portfolio-media-bonterra, .portfolio-media-todd, .portfolio-media-tensorstax) > .portfolio-brand-logo {
   filter: brightness(0) invert(1);
 }
 
