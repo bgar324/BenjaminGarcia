@@ -100,7 +100,24 @@ test("the shared stylesheet stays loaded on the Projects round trip", async t =>
   }
 });
 
-test("Projects stays styled and visible until home previews resume", async t => {
+test("every page uses the homepage intro keyframes and timing", async t => {
+  const page = await homepage(t);
+  const intro = () => page.evaluate(() => {
+    const title = document.querySelector('.article-header, h1');
+    const first = document.querySelector('.intro > :first-child, .projects-header > :first-child, .article-nav, .not-found > :first-child');
+    return [first, title].map(element => {
+      const animation = element.getAnimations().find(a => a.animationName === 'fade-in-up');
+      return { timing: animation.effect.getTiming(), frames: animation.effect.getKeyframes() };
+    });
+  });
+  const home = await intro();
+  for (const path of ['/projects', '/blog/annie', '/blog/logit', '/blog/policyc', '/404']) {
+    await page.goto(base + path, { waitUntil: 'domcontentloaded' });
+    assert.deepEqual(await intro(), home, path);
+  }
+});
+
+test("Projects stays styled until home previews resume", async t => {
   const page = await homepage(t);
   const preview = page.locator(".project-grid video").first();
   await page.locator('.section-link[href="/projects"]').waitFor({ state: 'visible' });
@@ -113,10 +130,9 @@ test("Projects stays styled and visible until home previews resume", async t => 
     const sample = () => {
       const filters = document.querySelector('.project-filters');
       if (filters) {
-        archiveFrames.push({
-          styled: getComputedStyle(filters).display === 'flex' && filters.querySelector('input').offsetWidth === 1,
-          opacity: Number(getComputedStyle(document.querySelector('h1')).opacity),
-        });
+        archiveFrames.push(getComputedStyle(filters).display === 'flex' &&
+          filters.querySelector('input').offsetWidth === 1 &&
+          getComputedStyle(document.querySelector('.projects-list')).display === 'grid');
       }
       requestAnimationFrame(sample);
     };
@@ -129,7 +145,7 @@ test("Projects stays styled and visible until home previews resume", async t => 
   await page.locator('a[href="/"]').click();
   await settle(page, "/", "I build software");
   const frames = await page.evaluate(() => archiveFrames);
-  assert.ok(frames.length && frames.every(frame => frame.styled && frame.opacity >= 0.5));
+  assert.ok(frames.length && frames.every(Boolean));
   if (playable) {
     assert.ok(await original.evaluate(video => video.isConnected && video.readyState >= 2));
     await page.waitForFunction(time => document.querySelector('.project-grid video').currentTime > time, pausedAt);
