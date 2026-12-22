@@ -189,6 +189,20 @@ a:focus-visible {
   color: var(--background);
 }
 
+.portfolio-media,
+.king-collage,
+.footer-tree,
+img,
+video {
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+img::selection,
+video::selection {
+  background: transparent;
+}
+
 .site-page,
 .projects-page,
 .article-page,
