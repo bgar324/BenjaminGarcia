@@ -100,6 +100,42 @@ test("the shared stylesheet stays loaded on the Projects round trip", async t =>
   }
 });
 
+test("Projects stays styled and visible until home previews resume", async t => {
+  const page = await homepage(t);
+  const preview = page.locator(".project-grid video").first();
+  await page.locator('.section-link[href="/projects"]').waitFor({ state: 'visible' });
+  await page.locator('.project-grid').evaluate(grid => grid.scrollIntoView({ block: 'center' }));
+  const playable = await preview.evaluate(video => video.canPlayType('video/mp4; codecs="avc1.42E01E"'));
+  if (playable) await page.waitForFunction(() => document.querySelector('.project-grid video').currentTime > 0.25);
+  const original = await preview.elementHandle();
+  await page.evaluate(() => {
+    window.archiveFrames = [];
+    const sample = () => {
+      const filters = document.querySelector('.project-filters');
+      if (filters) {
+        archiveFrames.push({
+          styled: getComputedStyle(filters).display === 'flex' && filters.querySelector('input').offsetWidth === 1,
+          opacity: Number(getComputedStyle(document.querySelector('h1')).opacity),
+        });
+      }
+      requestAnimationFrame(sample);
+    };
+    sample();
+  });
+  // Trigger the link without Playwright scrolling it away from the previews.
+  await page.locator('a[href="/projects"]').evaluate(link => link.click());
+  await settle(page, "/projects", "All Projects");
+  const pausedAt = await original.evaluate(video => video.currentTime);
+  await page.locator('a[href="/"]').click();
+  await settle(page, "/", "I build software");
+  const frames = await page.evaluate(() => archiveFrames);
+  assert.ok(frames.length && frames.every(frame => frame.styled && frame.opacity >= 0.5));
+  if (playable) {
+    assert.ok(await original.evaluate(video => video.isConnected && video.readyState >= 2));
+    await page.waitForFunction(time => document.querySelector('.project-grid video').currentTime > time, pausedAt);
+  }
+});
+
 test("failed Back reloads the selected page without losing Forward or leaving manual restoration", async t => {
   const page = await homepage(t);
   await page.locator('a[href="/projects"]').click();

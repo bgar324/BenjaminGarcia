@@ -213,9 +213,9 @@ video::selection {
 
 @keyframes fade-in-up {
   from {
-    opacity: 0;
-    filter: blur(4px);
-    transform: translateY(10px);
+    opacity: var(--entrance-opacity, 0);
+    filter: var(--entrance-filter, blur(4px));
+    transform: translateY(var(--entrance-offset, 10px));
   }
   to {
     opacity: 1;

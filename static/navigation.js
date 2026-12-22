@@ -132,7 +132,8 @@
     containers: ["main"],
     animationSelector: false,
     native: false,
-    plugins: [new SwupHeadPlugin({ awaitAssets: true }), a11y],
+    // Swup updates the head before replacing the old page. Keep its scoped CSS painted.
+    plugins: [new SwupHeadPlugin({ awaitAssets: true, persistTags: 'link[rel="stylesheet"]' }), a11y],
     ignoreVisit: (url, { el } = {}) => {
       const target = el?.getAttribute("target");
       return !isPage(new URL(el?.href || url, location.href)) ||
