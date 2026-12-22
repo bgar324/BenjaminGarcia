@@ -25,12 +25,27 @@
     video.load();
   };
 
+  // Reuse decoded homepage frames instead of flashing posters and seeking on return.
+  const pausedPreviews = new Map();
   const initialize = () => {
-    for (const video of videos) video.pause();
+    for (const video of videos) {
+      video.pause();
+      if (!video.isConnected && video.closest(".portfolio-card") && video.readyState >= video.HAVE_CURRENT_DATA) {
+        video.remove();
+        pausedPreviews.set(video.dataset.previewSrc, video);
+      }
+    }
     loadObserver?.disconnect();
     visibilityObserver?.disconnect();
     visible = new Set();
-    videos = Array.from(document.querySelectorAll("video[data-preview-src]"));
+    videos = Array.from(document.querySelectorAll("video[data-preview-src]"), video => {
+      const src = video.dataset.previewSrc;
+      const paused = pausedPreviews.get(src);
+      if (!paused || !video.closest(".portfolio-card")) return video;
+      pausedPreviews.delete(src);
+      video.replaceWith(paused);
+      return paused;
+    });
     if (!("IntersectionObserver" in window)) {
       for (const video of videos) {
         loadVideo(video);
