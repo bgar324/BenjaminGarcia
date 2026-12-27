@@ -130,7 +130,6 @@ def write_svg(filename: str, width: int, height: int, title_value: str, descript
 
 def chart_frame(title_value: str, kicker: str, note: str) -> list[str]:
     return [
-        f'<rect x="1" y="1" width="1128" height="760" fill="none" stroke="{INK}" stroke-width="1.5" />',
         text(40, 58, title_value, font_size=29, font_weight=650),
         text(1090, 58, kicker, text_anchor="end", fill=MUTED, font_size=22),
         text(1090, 105, note, text_anchor="end", fill=MUTED, font_size=18),

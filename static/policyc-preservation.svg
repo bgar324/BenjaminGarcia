@@ -13,7 +13,6 @@
 
   <rect width="1130" height="762" fill="#fcfcfb" />
   <g font-family="PortfolioEmbeddedInter" fill="#2c2826">
-    <rect x="1" y="1" width="1128" height="760" fill="none" stroke="#2c2826" stroke-width="1.5" />
     <text x="40" y="58" font-size="29" font-weight="650">Critical-obligation preservation</text>
     <text x="1090" y="58" text-anchor="end" fill="#6b6763" font-size="22">Conditional rate</text>
     <text x="1090" y="105" text-anchor="end" fill="#6b6763" font-size="18">Bars show trial-level Wilson 95% intervals</text>

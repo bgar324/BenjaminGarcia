@@ -88,36 +88,36 @@
 
           <div class="article-chart-panels">
             <figure class="article-chart-panel" data-chart="input">
-              <a href="/static/policyc-input-reduction.svg?v=6" target="_blank" rel="noopener noreferrer" aria-label="Open the PolicyC input-reduction chart at full size">
-                <img src="/static/policyc-input-reduction.svg?v=6" width="1130" height="762" decoding="async" alt="Mean actual input-token reduction by compiler: 98.23 percent for 0.5, 89.69 percent for 0.6, 93.75 percent for 0.7, 94.76 percent for 0.8, and 92.99 percent for 0.9. More reduction is better; less is worse." />
+              <a href="/static/policyc-input-reduction.svg?v=7" target="_blank" rel="noopener noreferrer" aria-label="Open the PolicyC input-reduction chart at full size">
+                <img src="/static/policyc-input-reduction.svg?v=7" width="1130" height="762" decoding="async" alt="Mean actual input-token reduction by compiler: 98.23 percent for 0.5, 89.69 percent for 0.6, 93.75 percent for 0.7, 94.76 percent for 0.8, and 92.99 percent for 0.9. More reduction is better; less is worse." />
               </a>
               <figcaption>Every frozen compiler removed between 89.69% and 98.23% of mean input context. Each version used a new held-out set, so the line shows study order rather than controlled gains.</figcaption>
             </figure>
 
             <figure class="article-chart-panel" data-chart="preservation">
-              <a href="/static/policyc-preservation.svg?v=8" target="_blank" rel="noopener noreferrer" aria-label="Open the PolicyC preservation chart at full size">
-                <img src="/static/policyc-preservation.svg?v=8" width="1130" height="762" decoding="async" alt="Conditional critical-obligation preservation by compiler: 85.98 percent for 0.5, 86.49 percent for 0.6, 79.75 percent for 0.7, 75.76 percent for 0.8, and 75.91 percent for 0.9. Trial-level Wilson intervals for every version remain below the 95 percent target. A second dashed line at 90.4 percent marks how often one full-policy sample reproduced another's pass on held-out v5. More preservation is better; less is worse." />
+              <a href="/static/policyc-preservation.svg?v=9" target="_blank" rel="noopener noreferrer" aria-label="Open the PolicyC preservation chart at full size">
+                <img src="/static/policyc-preservation.svg?v=9" width="1130" height="762" decoding="async" alt="Conditional critical-obligation preservation by compiler: 85.98 percent for 0.5, 86.49 percent for 0.6, 79.75 percent for 0.7, 75.76 percent for 0.8, and 75.91 percent for 0.9. Trial-level Wilson intervals for every version remain below the 95 percent target. A second dashed line at 90.4 percent marks how often one full-policy sample reproduced another's pass on held-out v5. More preservation is better; less is worse." />
               </a>
               <figcaption>No frozen study reached the 95% target. The lower dashed line is the reference's own self-consistency: on held-out v5, a second sample of the full policy reproduced the first sample's pass 90.4% of the time. A baseline, not a ceiling.</figcaption>
             </figure>
 
             <figure class="article-chart-panel" data-chart="cost">
-              <a href="/static/policyc-cost-reduction.svg?v=8" target="_blank" rel="noopener noreferrer" aria-label="Open the PolicyC cost-reduction chart at full size">
-                <img src="/static/policyc-cost-reduction.svg?v=8" width="1130" height="762" decoding="async" alt="Paired-execution billed-cost reduction by compiler was 23.01 percent for 0.5, 24.50 percent for 0.6, 12.14 percent for 0.7, 18.03 percent for 0.8, and 17.21 percent for 0.9. Uncached-equivalent cost reduction was 67.80, 55.36, 59.46, 66.00, and 58.69 percent. More reduction is better; less is worse. Compiler 0.9's billed comparison uses the same 177 complete pairs in both conditions; its 60 compile-time extractor calls cost 0.2678 dollars and are reported separately." />
+              <a href="/static/policyc-cost-reduction.svg?v=9" target="_blank" rel="noopener noreferrer" aria-label="Open the PolicyC cost-reduction chart at full size">
+                <img src="/static/policyc-cost-reduction.svg?v=9" width="1130" height="762" decoding="async" alt="Paired-execution billed-cost reduction by compiler was 23.01 percent for 0.5, 24.50 percent for 0.6, 12.14 percent for 0.7, 18.03 percent for 0.8, and 17.21 percent for 0.9. Uncached-equivalent cost reduction was 67.80, 55.36, 59.46, 66.00, and 58.69 percent. More reduction is better; less is worse. Compiler 0.9's billed comparison uses the same 177 complete pairs in both conditions; its 60 compile-time extractor calls cost 0.2678 dollars and are reported separately." />
               </a>
               <figcaption>Prompt caching and tool fees narrowed the observed bill. Each percentage follows its frozen audit's paired comparison basis; compiler 0.9 uses the same 177 complete pairs in both conditions and reports its 60 extractor calls separately at $0.2678.</figcaption>
             </figure>
 
             <figure class="article-chart-panel" data-chart="billed">
-              <a href="/static/policyc-billed-cost.svg?v=4" target="_blank" rel="noopener noreferrer" aria-label="Open the PolicyC billed-cost chart at full size">
-                <img src="/static/policyc-billed-cost.svg?v=4" width="1130" height="762" decoding="async" alt="Measured billed cost per execution, full-policy billed versus compiler-slice billed: 0.002592 dollars versus 0.001995 dollars for compiler 0.5; 0.003934 versus 0.002970 for 0.6; 0.002760 versus 0.002425 for 0.7; 0.002885 versus 0.002365 for 0.8; and 0.003427 versus 0.002837 for 0.9. Versions 0.5 through 0.7 use all planned executions, 0.8 uses the same 163 complete pairs in both conditions, and 0.9 uses the same 177 complete pairs. Both values are observed costs, not forecasts; lower is better." />
+              <a href="/static/policyc-billed-cost.svg?v=5" target="_blank" rel="noopener noreferrer" aria-label="Open the PolicyC billed-cost chart at full size">
+                <img src="/static/policyc-billed-cost.svg?v=5" width="1130" height="762" decoding="async" alt="Measured billed cost per execution, full-policy billed versus compiler-slice billed: 0.002592 dollars versus 0.001995 dollars for compiler 0.5; 0.003934 versus 0.002970 for 0.6; 0.002760 versus 0.002425 for 0.7; 0.002885 versus 0.002365 for 0.8; and 0.003427 versus 0.002837 for 0.9. Versions 0.5 through 0.7 use all planned executions, 0.8 uses the same 163 complete pairs in both conditions, and 0.9 uses the same 177 complete pairs. Both values are observed costs, not forecasts; lower is better." />
               </a>
               <figcaption>Both bars are observed billed spend, including tool fees—not forecasts. Versions 0.5–0.7 normalize all planned executions; 0.8 and 0.9 normalize the same 163 and 177 complete pairs, respectively. Figure 2's run total still covers every issued call, including 0.9's 179 full-policy and 180 compiler-slice calls.</figcaption>
             </figure>
 
             <figure class="article-chart-panel" data-chart="latency">
-              <a href="/static/policyc-latency.svg?v=6" target="_blank" rel="noopener noreferrer" aria-label="Open the PolicyC latency chart at full size">
-                <img src="/static/policyc-latency.svg?v=6" width="1130" height="762" decoding="async" alt="Latency change relative to the full policy: compiler 0.5 was 19.95 percent faster, 0.6 was 0.39 percent slower, 0.7 was 14.63 percent slower, 0.8 was 7.07 percent faster, and 0.9 was 13.36 percent slower. Less latency change is better; more is worse." />
+              <a href="/static/policyc-latency.svg?v=7" target="_blank" rel="noopener noreferrer" aria-label="Open the PolicyC latency chart at full size">
+                <img src="/static/policyc-latency.svg?v=7" width="1130" height="762" decoding="async" alt="Latency change relative to the full policy: compiler 0.5 was 19.95 percent faster, 0.6 was 0.39 percent slower, 0.7 was 14.63 percent slower, 0.8 was 7.07 percent faster, and 0.9 was 13.36 percent slower. Less latency change is better; more is worse." />
               </a>
               <figcaption>Less input did not guarantee less wall-clock time. Only 0.5 and 0.8 were faster than their full-policy conditions.</figcaption>
             </figure>
