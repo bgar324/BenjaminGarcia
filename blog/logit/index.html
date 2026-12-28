@@ -85,7 +85,9 @@
           <section aria-labelledby="notes-heading">
             <h2 id="notes-heading">Overview</h2>
             <p>I started lifting in high school. Five or six years later, I still write down every set. At first, I used Apple Notes:</p>
-            <blockquote aria-label="Example Apple Notes workout entry"><p><code>lat pulldown:<br />175x7<br />175x7</code></p></blockquote>
+            <dl class="article-log" aria-label="Example Apple Notes workout entry">
+              <div><dt>note</dt><dd><code>lat pulldown:<br />175x7<br />175x7</code></dd></div>
+            </dl>
             <p>Writing a workout took seconds. Finding one later was awful. I would be sitting at a bench, phone in hand, searching for the last day I benched and scanning a huge note for two numbers.</p>
             <p>I tried tags like <code>#push</code> and <code>#pull</code>. That only gave me another thing to maintain. If I forgot one, the workout might as well not exist.</p>
             <p>Other apps fixed the search problem and then asked me to start a seven-day trial. I could not justify a subscription for putting a number next to an exercise. So I built my own.</p>
@@ -95,7 +97,7 @@
             <h2 id="leave-heading">The logging flow</h2>
             <p>On a normal gym day, I tap Logit from my home screen. It tells me today's split and gives me one big button, usually <em>Log Pull</em> or <em>Log Push</em>. The exercises are already there.</p>
             <p>I enter the sets, save, and close it. I do not want six cards explaining the workout I just did. I definitely do not want to browse a dashboard between sets.</p>
-            <blockquote><p>I want people to see the application, do the thing, and then leave.</p></blockquote>
+            <p>I want people to see the application, do the thing, and then leave.</p>
             <p>I tried building it in Expo first. A native app meant another toolchain, an Apple developer fee, and store review. None of that made the logger better. I already knew Next.js and React, so I made the site installable and put it on my home screen.</p>
             <p>The best infrastructure is a sidewalk. You use it. You do not stand there admiring it before you go somewhere. That is what I want from Logit.</p>
         <figure class="article-example logit-hero" aria-labelledby="logit-workout-caption">
@@ -136,21 +138,21 @@
             <p>I was at the gym holding the app I built to replace Notes. I opened Notes.</p>
             <p>The fix was one condition. A workout counts as "logged today" only when both its Pacific date and normalized workout type match today's plan. Monday Push cannot finish Tuesday Pull.</p>
             <figure class="article-dashboard article-diagram" aria-labelledby="logit-today-caption">
-              <a href="/static/logit-logged-today.svg?v=2" target="_blank" rel="noopener noreferrer" aria-label="Open the Logit logged-today invariant figure at full size">
-                <img src="/static/logit-logged-today.svg?v=2" width="1130" height="620" loading="lazy" decoding="async" alt="A backdated Monday Push workout compared with Tuesday's Pull plan. Neither the Pacific date nor workout type matches, so the workout is not considered logged today and Pull remains available." />
+              <a href="/static/logit-logged-today.svg?v=3" target="_blank" rel="noopener noreferrer" aria-label="Open the Logit logged-today invariant figure at full size">
+                <img src="/static/logit-logged-today.svg?v=3" width="1130" height="620" loading="lazy" decoding="async" alt="A backdated Monday Push workout compared with Tuesday's Pull plan. Neither the Pacific date nor workout type matches, so the workout is not considered logged today and Pull remains available." />
               </a>
               <figcaption id="logit-today-caption"><strong>Figure 2.</strong> Both checks must pass. A Push workout dated Monday cannot clear a Pull workout scheduled for Tuesday.</figcaption>
             </figure>
-            <blockquote><p>I had focused on the UI 100 percent and the UX maybe 75 percent.</p></blockquote>
+            <p>I had focused on the UI 100 percent and the UX maybe 75 percent.</p>
             <p>That missing 25 percent was Tuesday. A logger loses its whole reason to exist the first time it sends me back to Notes.</p>
           </section>
 
           <section aria-labelledby="requests-heading">
             <h2 id="requests-heading">Feature tradeoffs</h2>
             <p>I did not plan to put Nutrition in Logit. Someone asked for it, so I added it. The rest timer arrived the same way. I barely use either one.</p>
-            <p>The nutrition request soon became a photo request. The person who asked could not reliably guess the calories and protein in a meal. Could Logit look at a plate and estimate both?</p>
+            <p>The person who asked for Nutrition had trouble estimating the calories and protein in a meal. They wanted to take a picture of their plate and have Logit fill in both numbers.</p>
             <p>I knew how to build that. A vision model would read the photo, then Logit would parse the response and fill the form. Every meal would cost money to log. I would also own another feature I did not want to maintain.</p>
-            <blockquote><p>I think the more interesting challenge is getting the app as far as it can go without AI tooling.</p></blockquote>
+            <p>I think the more interesting challenge is getting the app as far as it can go without AI tooling.</p>
             <p>The one AI feature I liked was called "Ask Ben." It asked about the user's schedule, equipment, experience, session length, and goals. Claude then drafted a seven-day split. Logit did not save anything until the user pressed <em>Create split</em>.</p>
             <p>When the credits ran out, I removed it. I probably would not bring it back even if inference were free. The API bill was only one cost. I would still own another screen, more states, and every redesign after that.</p>
             <p>Nutrition and the timer taught me the same lesson. A request can be reasonable and still make my app worse. I am allowed to say no.</p>

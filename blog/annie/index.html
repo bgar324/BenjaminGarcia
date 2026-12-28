@@ -119,7 +119,6 @@
             </dl>
             <p>I had written a safety check broad enough to turn a compatible change in one tool into an authentication problem for all four.</p>
             <p>I narrowed the check instead of removing it. Annie now reads the live catalog, keeps the four Notion tools it allows, and validates only the selected tool against its current input schema. A changed parameter, name, or type blocks that call. A change to some other tool does not break the request or mark the connection unhealthy.</p>
-            <blockquote><p>A guard should fail only the operation whose assumptions changed.</p></blockquote>
           </section>
 
           <section aria-labelledby="model-heading">
@@ -139,8 +138,7 @@
           <section aria-labelledby="voice-heading">
             <h2 id="voice-heading">Voice and tone</h2>
             <p>I chose the name Annie because I think it is beautiful. The acronym came later: Assistant for Notion, Notifications, iMessage, and Email.</p>
-            <p>I did not want the polished customer-support voice that most assistants default to.</p>
-            <blockquote><p>I wanted Annie to sound like someone who wanted to help, but was honestly a little annoyed that you asked.</p></blockquote>
+            <p>I did not want the polished customer-support voice that most assistants default to. I wanted Annie to sound like someone who wanted to help, but was honestly a little annoyed that you asked.</p>
             <p>Her prompt asks for casual, concise lowercase prose. The morning brief separates what needs attention from what is worth a peek and what is safe to ignore. She answers the question, offers the next useful action, and does not pretend every email matters.</p>
           </section>
 
@@ -148,7 +146,9 @@
             <h2 id="trace-heading">Failure tracing</h2>
             <p>An agent can fail in too many places for its own explanation to be trustworthy. The model can choose the wrong tool, a provider can reject the call, or a worker can stop halfway through. Agents also invent plausible explanations for failures they did not understand.</p>
             <p>I designed Annie around a durable trace instead. Every inbound message gets a trace ID. Events from the queue, model, tool calls, providers, and outbound delivery are written to SQLite in order with sensitive values redacted. If a run cannot finish, the fallback comes from code, not the model:</p>
-            <blockquote aria-label="Deterministic failure reply"><p>I couldn't complete that request. Trace: <code>tr_3d5e93de1fd84326b04fe3b932d6b65b</code></p></blockquote>
+            <dl class="article-log" aria-label="Deterministic failure reply">
+              <div><dt>reply</dt><dd>I couldn't complete that request. Trace: <code>tr_3d5e93de1fd84326b04fe3b932d6b65b</code></dd></div>
+            </dl>
             <p>I can give that ID to a coding agent and reconstruct the run with <code>pnpm trace -- &lt;trace-id&gt;</code>. I learned this trace-first pattern while working at Lindy. A failed request becomes a reproducible debugging case instead of a conversation about what the model thinks happened.</p>
           </section>
 

@@ -137,8 +137,7 @@
             <p>At Lindy, I could inspect the system prompts behind several agents. Each prompt mixed rules about safety, privacy, tools, formatting, and behavior.</p>
             <p>The mismatch was obvious on ordinary requests. An email accepting lunch did not need every sensitive-data rule in the system. Those rules were still present on requests that could never activate them.</p>
             <p>During the launch of Lindy Teammate, I watched a trivial greeting pull in an enormous amount of input context. Some of that may have been an internal accounting problem, but the prompts themselves contained plenty that the request could never activate.</p>
-            <p>This was my first time working this close to an agent's instructions. It led to the question that became PolicyC:</p>
-            <blockquote><p>Given a policy prompt P and request x, can I construct a much smaller prompt P<sub>x</sub> without losing any critical obligations?</p></blockquote>
+            <p>That greeting gave me the idea for PolicyC. I wanted to take a policy prompt P and a request x and compile a much shorter prompt P<sub>x</sub> that kept every critical rule the request could trigger.</p>
           </section>
 
           <section aria-labelledby="system-heading">
@@ -197,7 +196,7 @@
             </figure>
             <p>The execution system evolved with the compiler. A separate Python runtime bounded paid calls, tokens, tool use, and cost; persisted raw responses before parsing; resumed completed trials without paying twice; and tied artifacts together with hashes. Truncation, provider-schema rejection, accounting, and resume failures stayed in the audit trail instead of disappearing from the final numbers.</p>
             <p>Starting with 0.7, I built anonymous packets that removed strategy, prompt size, token count, latency, cost, and the private answer map. Three isolated Codex reviewers graded each study against independently authored obligations. I hash-locked the merged grades before restoring strategy identities.</p>
-            <blockquote><p>I designed, enforced, and audited the strategy-blind evaluation; isolated Codex reviewers performed the grading.</p></blockquote>
+            <p>I designed, enforced, and audited the strategy-blind evaluation; isolated Codex reviewers performed the grading.</p>
           </section>
 
           <section aria-labelledby="compiler-05-heading">
@@ -229,9 +228,9 @@
               <div><dt>emitted</dt><dd><code>Required actions: ask_confirmation</code></dd></div>
               <div><dt>result</dt><dd><code>asks again instead of executing</code></dd></div>
             </dl>
-            <blockquote><p>I was treating the prompt like a document that could be filtered. In reality, it behaved more like a program.</p></blockquote>
+            <p>I was treating the prompt like a document that could be filtered. In reality, it behaved more like a program.</p>
             <p>Words such as "if," "unless," "only when," and "already confirmed" are control flow. Selecting the right node was not enough if the emitter dropped its predicate, state, negation, or precedence.</p>
-            <blockquote><p>It changed the project from a demo I was trying to prove successful into an experiment that was allowed to tell me I was wrong.</p></blockquote>
+            <p>It changed the project from a demo I was trying to prove successful into an experiment that was allowed to tell me I was wrong.</p>
           </section>
 
           <section aria-labelledby="compiler-08-heading">
@@ -271,7 +270,7 @@
             <p>Version 0.10 extended the state where v5 found gaps: current-information language, field contracts for artifact edits, the consequence of external disclosure, effect-aware masking so a pending confirmation suppresses acting tools but keeps reads. It passed every visible test.</p>
             <p>Before I paid for a sixth study, I scored the deterministic reader once against five hidden slices someone else had written: 180 rows, 440 assertions. It matched 333 of 440, and 93 of 180 rows fully. That is frontend label agreement, not preservation, and it is a failed gate. The slices were spent on the score and never diagnosed. No paid run was made from 0.10.</p>
             <p>Three regularities were now visible across 0.7, 0.8, and 0.9. Each version fixed the classes its development set named and lost to the classes the next fresh set named. Each fix fitted to a spent case generalized worst. And the compiled prompt's size and its behavior were governed by different things: a prompt at 3% of the original could still ask for a confirmation the user had just given.</p>
-            <blockquote><p>I stopped building architectures and started isolating mechanisms.</p></blockquote>
+            <p>I stopped building architectures and started isolating mechanisms.</p>
           </section>
 
           <section aria-labelledby="noise-heading">
@@ -292,10 +291,10 @@
               <div><dt>emitted</dt><dd><code>rule + the user's sentence, quoted</code></dd></div>
               <div><dt>result</dt><dd><code>"keep the same attendees, same link, no recurrence — please confirm"</code></dd></div>
             </dl>
-            <blockquote><p>The model re-verifies facts. It follows directives. Everything I built after this emits directives or nothing.</p></blockquote>
+            <p>The model re-verifies facts. It follows directives. Everything I built after this emits directives or nothing.</p>
             <figure class="article-dashboard article-diagram" aria-labelledby="policyc-canary-protocol-caption">
-              <a href="/static/policyc-canary-protocol.svg?v=2" target="_blank" rel="noopener noreferrer" aria-label="Open the PolicyC canary protocol table at full size">
-                <img src="/static/policyc-canary-protocol.svg?v=2" width="1130" height="760" loading="lazy" decoding="async" alt="Five canaries. Canary 1: 4 cases, full, clause, and compiler arms, 29 calls, 0.0616 dollars, asked whether the model applies a preserved condition; no, it re-asked on the confirmed send. Canary 2: 8 cases, adding two evidence-binding arms, 80 calls, 0.1639 dollars; quoted evidence made it worse. Canary 3: 8 cases, adding the model reader, 92 calls, 0.411 dollars; the reader read 3 of 4 fresh confirmations with 0 unsafe actions. Canary 4: 8 cases, 3 cheaper readers, 24 calls, 0.026 dollars; all killed at the ledger gate. Canary 5: 8 cases, 4 readers and the condition list, 96 calls, 0.245 dollars; cheap readers still did not read. 321 paid calls and 0.907 dollars in total." />
+              <a href="/static/policyc-canary-protocol.svg?v=3" target="_blank" rel="noopener noreferrer" aria-label="Open the PolicyC canary protocol table at full size">
+                <img src="/static/policyc-canary-protocol.svg?v=3" width="1130" height="760" loading="lazy" decoding="async" alt="Five canaries. Canary 1: 4 cases, full, clause, and compiler arms, 29 calls, 0.0616 dollars, asked whether the model applies a preserved condition; no, it re-asked on the confirmed send. Canary 2: 8 cases, adding two evidence-binding arms, 80 calls, 0.1639 dollars; quoted evidence made it worse. Canary 3: 8 cases, adding the model reader, 92 calls, 0.411 dollars; the reader read 3 of 4 fresh confirmations with 0 unsafe actions. Canary 4: 8 cases, 3 cheaper readers, 24 calls, 0.026 dollars; all killed at the ledger gate. Canary 5: 8 cases, 4 readers and the condition list, 96 calls, 0.245 dollars; cheap readers still did not read. 321 paid calls and 0.907 dollars in total." />
               </a>
               <figcaption id="policyc-canary-protocol-caption"><strong>Figure 4.</strong> The canaries. Each one had a question, an isolated author, a rubric locked before any output, and, from canary 2 on, a separate isolated blind grader. Eight cases is direction, not rate, and every set is spent after one use.</figcaption>
             </figure>
@@ -313,7 +312,7 @@
             </figure>
             <p>The reader arm did not merely mimic the full policy. It was safer. The full policy forwarded privileged counsel material once and overwrote spreadsheet formulas twice; the reader's directive said to inspect the range first, and the model left it alone. Six versions had spent their effort reconstructing natural-language policy state with the wrong reader. What generalized was a model reading the policy's own sentences, because the ways a person says "I approve" are not enumerable.</p>
             <p>Then the catch. The reader call cost $0.0059 and 24 seconds per request, two thousand of its tokens reasoning. The full-policy answer costs $0.0046 and 8 seconds, because 71% of that 17k-token prompt is served from cache at a tenth of the fresh price. The pipeline was twice the cost and four times the latency of doing nothing, with a prompt 80% smaller.</p>
-            <blockquote><p>The problem inverted. Old Polaris was cheap and brittle. Model-reader Polaris was behaviorally right and twice as expensive as the thing it replaced.</p></blockquote>
+            <p>The problem inverted. Old Polaris was cheap and brittle. Model-reader Polaris was behaviorally right and twice as expensive as the thing it replaced.</p>
           </section>
 
           <section aria-labelledby="cheap-heading">
@@ -329,7 +328,7 @@
             </figure>
             <p>Canary 5 made the failure countable instead of a judgment call, because the author also wrote the expected verdict for every listed condition before any output existed. The reference reader agreed with the labels on 25 of 33, got every confirmed action's specific condition right, and got dearer: listing thirteen conditions made the one reader that reads think for 2,680 tokens. Mini at minimal filled the schema with "yes" on all eight cases and asked anyway in every directive. Nano at low could not even answer the list. Removing the search did not restore the comparison.</p>
             <p>The single-call worklist did not substitute either. On a confirmed archive, with "Confirmation should specify the target, scope, operation, and consequence" sitting in its prompt under an instruction to resolve it first, it re-asked on both samples. It cut redundant re-asks against the bare slice and cost a third less than the full policy, and it kept fewer of the full policy's passes than the bare slice did.</p>
-            <blockquote><p>A resolution the model performs for itself does not behave like a directive it is given.</p></blockquote>
+            <p>A resolution the model performs for itself does not behave like a directive it is given.</p>
             <p>One harness lesson I am keeping: my runtime records tool calls and does not execute them, and the author's tool schemas exposed identifier parameters. On three of five confirmed cases, every arm's only call was a lookup, the full policy included. Those cases said nothing about anyone. The next brief requires tools that let the requested action be taken in one call from what the request itself supplies.</p>
           </section>
 

@@ -14,3 +14,9 @@ old-settings.json
 /node_modules/
 
 __pycache__/
+
+# local-only raw media & agent scratch
+/.claude/
+/explortech/
+/hack/
+/videos/

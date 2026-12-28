@@ -20,6 +20,11 @@
       "source": "/archive",
       "destination": "/projects",
       "permanent": true
+    },
+    {
+      "source": "/ben",
+      "destination": "/",
+      "permanent": true
     }
   ],
   "headers": [

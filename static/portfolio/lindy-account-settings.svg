@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 304" width="1200" height="608" role="img" aria-labelledby="title">
+  <title id="title">Two ways to change an account setting, one operation to save and verify it</title>
+  <rect width="600" height="304" fill="white"/>
+  <g fill="none" stroke="#827e78" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M160 80v10q0 14 14 14h252q14 0 14-14V80M300 104v29m-6-6 6 6 6-6M300 192v33m-6-6 6 6 6-6"/>
+    <circle cx="300" cy="104" r="3" fill="#827e78"/>
+  </g>
+  <rect x="36" y="24" width="248" height="56" rx="13" fill="#f5f4f1"/>
+  <rect x="316" y="24" width="248" height="56" rx="13" fill="#f5f4f1"/>
+  <rect x="98" y="136" width="404" height="56" rx="13" fill="#ffebdc"/>
+  <rect x="98" y="228" width="404" height="56" rx="13" fill="#f5f4f1"/>
+  <g font-family="system-ui, sans-serif" font-weight="500" font-size="19" fill="#272723" text-anchor="middle">
+    <text x="160" y="59">Integrations page</text>
+    <text x="440" y="59">Request to the agent</text>
+    <text x="300" y="171" fill="#8e431f" font-weight="600">Save changes in one transaction</text>
+    <text x="300" y="263">Check the saved settings</text>
+  </g>
+</svg>
