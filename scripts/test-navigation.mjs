@@ -67,6 +67,32 @@ test("homepage loads cleanly at / without noindex or horizontal overflow", async
   assert.deepEqual(errors, []);
 });
 
+test("shoreline toggles the saved theme and only suppresses bounce near the bottom", async t => {
+  const page = await browser.newPage({
+    viewport: { width: 390, height: 844 }, hasTouch: true, reducedMotion: "reduce",
+  });
+  t.after(() => page.close());
+  await page.goto(base + "/");
+  const toggle = page.getByRole("button", { name: "Dark mode" });
+  const bounce = () => getComputedStyle(document.documentElement).overscrollBehaviorY;
+  assert.equal(await page.evaluate(bounce), "auto");
+  await page.evaluate(() => scrollTo(0, document.body.scrollHeight));
+  await page.waitForSelector("html.at-shore");
+  assert.equal(await page.evaluate(bounce), "none");
+  const scene = await page.locator(".coast").boundingBox();
+  assert.ok(Math.abs(scene.y + scene.height - page.viewportSize().height) < 1);
+  await toggle.tap();
+  assert.equal(await toggle.getAttribute("aria-pressed"), "true");
+  assert.equal(await page.locator(".coast").evaluate(el => el.getAnimations({ subtree: true }).length), 0);
+  await page.reload();
+  assert.equal(await toggle.getAttribute("aria-pressed"), "true");
+  await toggle.press("Enter");
+  assert.equal(await toggle.getAttribute("aria-pressed"), "false");
+  await page.evaluate(() => scrollTo(0, 0));
+  await page.waitForSelector("html.at-shore", { state: "detached" });
+  assert.equal(await page.evaluate(bounce), "auto");
+});
+
 test("phone sheets slide both ways and respect reduced motion", async t => {
   const page = await browser.newPage({ viewport: { width: 390, height: 844 }, hasTouch: true });
   t.after(() => page.close());

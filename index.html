@@ -5,7 +5,12 @@
     <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
     <title>Benjamin Garcia</title>
     <meta name="description" content="Software engineer and UCLA CS student researching multi-agent systems at the HCI Lab. Previously Lindy, Meta, Bonterra, Todd Agriscience, and TensorStax." />
-    <meta name="color-scheme" content="light" />
+    <meta name="color-scheme" content="light dark" />
+    <script>
+      try {
+        if (localStorage.getItem("coast-theme") === "night") document.documentElement.classList.add("night");
+      } catch {}
+    </script>
     <meta name="referrer" content="origin-when-cross-origin" />
     <meta name="author" content="Benjamin Garcia" />
     <link rel="canonical" href="https://www.bentgarcia.com/" />
@@ -25,6 +30,8 @@
     <link rel="stylesheet" href="/preview-reader.css?v=4" />
     <link rel="stylesheet" href="/ben.css?v=119" />
     <link rel="stylesheet" href="/ben-policyc.css?v=4" />
+    <link rel="stylesheet" href="/coast.css" />
+    <script type="module" src="/coast.js"></script>
     <script type="module" src="/ben.js?v=70"></script>
     <meta name="theme-color" content="#ffffff" />
     <meta property="og:type" content="website" />
@@ -751,6 +758,24 @@
         </div>
       </footer>
     </main>
+    <div class="coast" id="santa-monica">
+      <div class="shore-paint">
+        <img class="daylight" src="/static/portfolio/santa-monica-day.webp" alt="Santa Monica Pier, the Ferris wheel and palms beside the Pacific" width="2400" height="360" />
+        <img class="moonlight" src="/static/portfolio/santa-monica-night.webp" alt="" width="2400" height="360" />
+        <img class="dusk" src="/static/portfolio/santa-monica-dusk.webp" alt="" width="2400" height="360" />
+      </div>
+      <svg viewBox="0 0 600 180" aria-hidden="true">
+        <defs>
+          <clipPath id="horizon"><rect width="600" height="104"/></clipPath>
+        </defs>
+        <g clip-path="url(#horizon)">
+          <image class="sun" href="/static/portfolio/coast-sun.webp" x="116" y="18" width="80" height="80"/>
+          <image class="moon" href="/static/portfolio/coast-moon.webp" x="116" y="18" width="80" height="80"/>
+        </g>
+        <g class="stars" fill="#fff5cd"></g>
+      </svg>
+      <button type="button" aria-label="Dark mode" aria-pressed="false"></button>
+    </div>
     <dialog class="sheet" id="article" aria-labelledby="article-title">
       <header>
         <div class="sheet-bar">
