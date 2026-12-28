@@ -44,9 +44,11 @@ export function setupLivingMarks() {
     const hh = 6;
     let raf = 0;
     let visible = true;
-    const start = performance.now();
+    let covered = !!document.querySelector(".sheet[open]");
+    let start = performance.now();
+    let pausedAt = start;
     const tick = (now) => {
-      if (motion.matches || !visible) {
+      if (motion.matches || !visible || covered) {
         raf = 0;
         return;
       }
@@ -64,8 +66,18 @@ export function setupLivingMarks() {
       raf = requestAnimationFrame(tick);
     };
     const startLoop = () => {
-      if (!raf && visible && !motion.matches) raf = requestAnimationFrame(tick);
+      if (!raf && visible && !covered && !motion.matches) raf = requestAnimationFrame(tick);
     };
+    const sheets = new MutationObserver(() => {
+      const next = !!document.querySelector(".sheet[open]");
+      if (next === covered) return;
+      covered = next;
+      if (covered) pausedAt = performance.now();
+      else start += performance.now() - pausedAt;
+      if (!covered) startLoop();
+    });
+    for (const sheet of document.querySelectorAll(".sheet"))
+      sheets.observe(sheet, { attributeFilter: ["open"] });
     const obs = new IntersectionObserver(([entry]) => {
       visible = entry.isIntersecting;
       if (visible) startLoop();

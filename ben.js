@@ -1,8 +1,8 @@
 import { entries, player } from "./preview.js?v=4";
-import { setupReader } from "./preview-reader.js?v=16";
+import { setupReader } from "./preview-reader.js?v=17";
 import { policyFigures } from "./ben-policyc.js?v=3";
-import { setupExperience } from "./ben-experience.js?v=26";
-import { setupLivingMarks } from "./ben-living-marks.js?v=15";
+import { setupExperience } from "./ben-experience.js?v=27";
+import { setupLivingMarks } from "./ben-living-marks.js?v=16";
 import { lindyStory } from "./ben-lindy.js?v=3";
 
 const $ = (selector) => document.querySelector(selector);

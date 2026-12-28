@@ -1535,7 +1535,14 @@ html:has(.sheet[open]) {
   }
   @media (prefers-reduced-motion: no-preference) {
     .sheet[open] {
+      will-change: transform;
       animation: slide-in var(--slide);
+    }
+    .sheet[open].pulled:not(.closing-sheet) {
+      animation: none;
+    }
+    .sheet[open].pulled:not(.dragging, .closing-sheet) {
+      transition: transform 300ms cubic-bezier(0.32, 0.72, 0, 1);
     }
     .sheet[open].closing-sheet {
       animation: slide-out var(--slide) forwards;
@@ -1553,13 +1560,15 @@ html:has(.sheet[open]) {
     to { transform: translate3d(0, 0, 0); }
   }
   @keyframes slide-out {
-    from { transform: var(--slide-start); }
     to { transform: translate3d(0, 100%, 0); }
   }
   @keyframes shade-in { from { opacity: 0; } }
   @keyframes shade-out { to { opacity: 0; } }
   .sheet > header {
     padding-top: env(safe-area-inset-top);
+    touch-action: pan-x pinch-zoom;
+    -webkit-user-select: none;
+    user-select: none;
   }
   .sheet-bar {
     gap: 4px;

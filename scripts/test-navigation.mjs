@@ -98,6 +98,42 @@ test("phone sheets slide both ways and respect reduced motion", async t => {
   assert.deepEqual(await page.evaluate(() => window.slides), []);
 });
 
+test("phone header drags dismiss scrolled sheets and preserve taps after short pulls", async t => {
+  const page = await browser.newPage({ viewport: { width: 390, height: 844 }, hasTouch: true });
+  t.after(() => page.close());
+  await page.goto(base + "/");
+  const sheet = page.locator(".sheet[open]");
+  const settle = () => sheet.evaluate(el => Promise.all(el.getAnimations().map(a => a.finished)));
+  async function pull(selector, distance) {
+    const box = await sheet.locator(selector).boundingBox();
+    const x = box.x + box.width / 2;
+    const y = box.y + box.height / 2;
+    await page.mouse.move(x, y);
+    await page.mouse.down();
+    await page.mouse.move(x, y + distance, { steps: 6 });
+    assert.ok(Math.abs((await sheet.boundingBox()).y - distance) < 2);
+    await page.mouse.up();
+  }
+  for (const [row, handle] of [["#lindy", ".identity"], ["#meta", ".visit"], ["#hack", ".sheet-bar > button"]]) {
+    await page.tap(row);
+    await settle();
+    await sheet.evaluate(el => { el.scrollTop = 200; });
+    await pull(handle, 22);
+    await settle();
+    assert.equal((await sheet.boundingBox()).y, 0);
+    await pull(handle, 200);
+    await sheet.waitFor({ state: "detached" });
+    assert.equal(page.url(), base + "/");
+    assert.equal(page.context().pages().length, 1);
+  }
+  await page.tap("#meta");
+  await settle();
+  await pull(".sheet-bar > button", 20);
+  await settle();
+  await sheet.locator(".sheet-bar > button").tap();
+  await sheet.waitFor({ state: "detached" });
+});
+
 test("article sheets open, close with Escape, and keep pointer vs keyboard focus clean", async t => {
   const context = await browser.newContext({ viewport: { width: 1280, height: 900 } });
   t.after(() => context.close());
