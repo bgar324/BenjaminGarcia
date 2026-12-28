@@ -23,9 +23,9 @@
       crossorigin
     />
     <link rel="stylesheet" href="/preview-reader.css?v=4" />
-    <link rel="stylesheet" href="/ben.css?v=114" />
+    <link rel="stylesheet" href="/ben.css?v=115" />
     <link rel="stylesheet" href="/ben-policyc.css?v=4" />
-    <script type="module" src="/ben.js?v=65"></script>
+    <script type="module" src="/ben.js?v=67"></script>
     <meta name="theme-color" content="#ffffff" />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="en_US" />
@@ -68,6 +68,89 @@
     </script>
   </head>
   <body>
+    <svg aria-hidden="true" width="0" height="0" style="position:absolute;overflow:hidden;pointer-events:none">
+  <defs>
+    <linearGradient id="ks-coral" x2="0" y2="1"><stop stop-color="#ffac76"/><stop offset="1" stop-color="#fa694c"/></linearGradient>
+    <linearGradient id="ks-sky" x2=".15" y2="1"><stop stop-color="#74c2ff"/><stop offset="1" stop-color="#347dee"/></linearGradient>
+    <linearGradient id="ks-sea" x2=".15" y2="1"><stop stop-color="#6edcc5"/><stop offset="1" stop-color="#22b99e"/></linearGradient>
+    <linearGradient id="ks-blue" x2=".2" y2="1"><stop stop-color="#87baff"/><stop offset="1" stop-color="#506bea"/></linearGradient>
+    <linearGradient id="ks-lime" x2="0" y2="1"><stop stop-color="#89dc86"/><stop offset="1" stop-color="#32bc80"/></linearGradient>
+    <linearGradient id="ks-rose" x2=".25" y2="1"><stop stop-color="#ff9aae"/><stop offset="1" stop-color="#e75783"/></linearGradient>
+    <linearGradient id="ks-gold" x2=".1" y2="1"><stop stop-color="#ffda60"/><stop offset="1" stop-color="#ffa527"/></linearGradient>
+    <linearGradient id="ks-bridge-coral" gradientUnits="userSpaceOnUse" x1="0" y1="10" x2="0" y2="62"><stop stop-color="#ffac76"/><stop offset="1" stop-color="#fa694c"/></linearGradient>
+  </defs>
+  <symbol id="ks-lindy" viewBox="0 0 80 80">
+    <!-- White die-cut sticker border -->
+    <g fill="white" stroke="white" stroke-width="9" stroke-linejoin="round" stroke-linecap="round">
+      <rect x="14" y="11" width="12.5" height="48" rx="3.2"/>
+      <rect x="44.5" y="11" width="12.5" height="48" rx="3.2"/>
+      <rect x="5" y="42.5" width="61" height="9" rx="4.5"/>
+      <path d="M14.5 16 Q 11.8 34 7 43.4 L15 44 Z"/>
+      <path d="M56.5 16 Q 59.2 34 64 43.4 L56 44 Z"/>
+      <path fill="none" d="M23.5 17.5 Q 35.5 39 47.5 17.5"/>
+      <rect x="21" y="29" width="29" height="16" stroke="none"/>
+    </g>
+    <!-- Solid coral-orange Golden Gate silhouette -->
+    <g fill="url(#ks-bridge-coral)">
+      <rect x="14" y="11" width="12.5" height="48" rx="3.2"/>
+      <rect x="44.5" y="11" width="12.5" height="48" rx="3.2"/>
+      <rect x="5" y="42.5" width="61" height="9" rx="4.5"/>
+      <path d="M14.5 16 Q 11.8 34 7 43.4 L15 44 Z"/>
+      <path d="M56.5 16 Q 59.2 34 64 43.4 L56 44 Z"/>
+      <path fill="none" stroke="url(#ks-bridge-coral)" stroke-width="5.2" stroke-linecap="round" d="M23.5 17.5 Q 35.5 39 47.5 17.5"/>
+    </g>
+    <!-- Clean chunky tower openings -->
+    <g fill="white">
+      <rect x="17.85" y="16.5" width="4.8" height="9.2" rx="2.1"/>
+      <rect x="17.85" y="29.5" width="4.8" height="9.2" rx="2.1"/>
+      <rect x="48.35" y="16.5" width="4.8" height="9.2" rx="2.1"/>
+      <rect x="48.35" y="29.5" width="4.8" height="9.2" rx="2.1"/>
+    </g>
+  </symbol>
+  <symbol id="ks-plane-badge" viewBox="0 0 80 80">
+    <circle cx="59" cy="56" r="16.5" fill="url(#ks-sky)" stroke="white" stroke-width="4.5"/>
+  </symbol>
+  <symbol id="ks-research" viewBox="0 0 80 80">
+    <path d="M27 7C12 7 3 16 3 28c0 6 3 12 8 16l-2 8q-.6 3 2.5 2L24 48C40 50 54 41 54 28 54 16 43 7 27 7Z" fill="url(#ks-sea)" stroke="white" stroke-width="5" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="ks-reply" viewBox="0 0 80 80">
+    <g transform="rotate(17 55 50)">
+      <path d="M53 30c14 0 24 8 24 19 0 6-3 11-8 15l2 7q.6 3-2.5 2L57 68C42 70 29 61 29 49c0-11 10-19 24-19Z" fill="url(#ks-blue)" stroke="white" stroke-width="4.5" stroke-linejoin="round"/>
+    </g>
+  </symbol>
+  <symbol id="ks-logit" viewBox="0 0 80 80">
+    <!-- White die-cut backing behind the cover for the outer ring loops -->
+    <path d="M7.5 21h9M7.5 34h9M7.5 47h9M7.5 60h9" stroke="white" stroke-width="8" stroke-linecap="round"/>
+    <rect x="12" y="6" width="53" height="68" rx="11" fill="url(#ks-blue)" stroke="white" stroke-width="5"/>
+    <!-- Spine punch holes -->
+    <g fill="#3a52b8">
+      <circle cx="19.5" cy="21" r="2.8"/>
+      <circle cx="19.5" cy="34" r="2.8"/>
+      <circle cx="19.5" cy="47" r="2.8"/>
+      <circle cx="19.5" cy="60" r="2.8"/>
+    </g>
+    <!-- Clean rings terminating inside each punch hole -->
+    <path d="M7.5 21h12M7.5 34h12M7.5 47h12M7.5 60h12" stroke="#6c7fd6" stroke-width="3.2" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="ks-barbell" viewBox="0 0 80 80">
+    <g stroke="white" stroke-linecap="round" fill="none">
+      <path d="M28 34h26M33 26v16M49 26v16" stroke-width="5"/>
+      <path d="M26 30v8M56 30v8" stroke-width="4"/>
+    </g>
+  </symbol>
+  <symbol id="ks-done" viewBox="0 0 80 80">
+    <circle cx="60" cy="58" r="16" fill="url(#ks-lime)" stroke="white" stroke-width="4.5"/>
+  </symbol>
+  <symbol id="ks-policyc" viewBox="0 0 80 80">
+    <rect x="4" y="10" width="66" height="54" rx="13" stroke="white" stroke-width="5" fill="url(#ks-rose)"/>
+  </symbol>
+  <symbol id="ks-coin" viewBox="0 0 80 80">
+    <g transform="rotate(20 60 57)">
+      <circle cx="60" cy="57" r="17" fill="url(#ks-gold)" stroke="white" stroke-width="4.5"/>
+      <path d="M64.5 51.5C62 49 55 49.7 55 53.5c0 4.6 10 2.1 10 7 0 4.1-7 4.7-10 2M60 47.8v18.4" stroke="white" stroke-width="3.2" stroke-linecap="round" fill="none"/>
+    </g>
+  </symbol>
+</svg>
     <main id="index">
       <header>
         <h1>Benjamin Garcia</h1>
@@ -113,8 +196,8 @@
             <a class="story" id="lindy" href="/?work=lindy">
               <span class="icon object lindy" aria-hidden="true"
                 ><svg viewBox="0 0 80 80">
-                  <use href="/static/portfolio/keepsakes.svg?v=14#lindy"></use>
-                  <use href="/static/portfolio/keepsakes.svg?v=14#plane-badge"></use>
+                  <use href="#ks-lindy"></use>
+                  <use href="#ks-plane-badge"></use>
                 </svg><span class="plane-window" aria-hidden="true">
                   <svg class="badge-plane" viewBox="-14.25 -14.25 28.5 28.5">
                     <path
@@ -138,7 +221,7 @@
             <a class="story" id="research" href="/?work=research">
               <span class="icon object research" aria-hidden="true"
                 ><svg viewBox="0 0 80 80">
-                  <use href="/static/portfolio/keepsakes.svg?v=5#research"></use>
+                  <use href="#ks-research"></use>
                   <path
                     class="surprised"
                     d="M18 22v6m12-6v6"
@@ -146,7 +229,7 @@
                     stroke-width="5.5"
                     stroke-linecap="round"
                   />
-                  <use href="/static/portfolio/keepsakes.svg?v=5#reply"></use>
+                  <use href="#ks-reply"></use>
                   <g transform="rotate(17 55 50)">
                     <g class="skeptical" stroke="white" stroke-width="5.5" stroke-linecap="round">
                       <path d="M46 46v5" />
@@ -164,10 +247,10 @@
             <a class="story" id="logit" href="/?work=logit">
               <span class="icon object logit" aria-hidden="true"
                 ><svg viewBox="0 0 80 80">
-                  <use href="/static/portfolio/keepsakes.svg?v=14#logit"></use>
-                  <use class="barbell" href="/static/portfolio/keepsakes.svg?v=14#barbell"></use>
+                  <use href="#ks-logit"></use>
+                  <use class="barbell" href="#ks-barbell"></use>
                   <g class="logged">
-                    <use href="/static/portfolio/keepsakes.svg?v=6#done"></use>
+                    <use href="#ks-done"></use>
                     <g
                       stroke="white"
                       stroke-linecap="round"
@@ -200,7 +283,7 @@
             <a class="story" id="policyc" href="/?work=policyc">
               <span class="icon object policyc" aria-hidden="true"
                 ><svg viewBox="0 0 80 80">
-                  <use href="/static/portfolio/keepsakes.svg?v=7#policyc"></use>
+                  <use href="#ks-policyc"></use>
                   <g
                     class="prompt-lines"
                     stroke="white"
@@ -213,8 +296,8 @@
                     <path class="prompt-3" d="M19 41h21" />
                     <path class="prompt-4" d="M19 50.5h18" />
                   </g>
-                  <use class="coin-extra" href="/static/portfolio/keepsakes.svg?v=7#coin"></use>
-                  <use class="coin" href="/static/portfolio/keepsakes.svg?v=7#coin"></use>
+                  <use class="coin-extra" href="#ks-coin"></use>
+                  <use class="coin" href="#ks-coin"></use>
                   <path
                     class="glint"
                     fill="#ffbb30"

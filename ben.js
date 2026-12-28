@@ -2,7 +2,7 @@ import { entries, player } from "./preview.js?v=4";
 import { setupReader } from "./preview-reader.js?v=15";
 import { policyFigures } from "./ben-policyc.js?v=3";
 import { setupExperience } from "./ben-experience.js?v=25";
-import { setupLivingMarks } from "./ben-living-marks.js?v=13";
+import { setupLivingMarks } from "./ben-living-marks.js?v=15";
 import { lindyStory } from "./ben-lindy.js?v=3";
 
 const $ = (selector) => document.querySelector(selector);

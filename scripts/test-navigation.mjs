@@ -60,6 +60,7 @@ test("homepage loads cleanly at / without noindex or horizontal overflow", async
 
   for (const width of [320, 390, 430, 820, 1280]) {
     await page.setViewportSize({ width, height: 844 });
+    await page.evaluate(() => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r))));
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth);
     assert.equal(overflow, false, `horizontal overflow at ${width}px`);
   }

@@ -4,6 +4,10 @@ export function setupLivingMarks() {
   const past = document.querySelector("#past");
   const rows = [...past.querySelectorAll(".line")];
   const closing = document.querySelector(".closing");
+  const mini = past.querySelector(".mini-cooper");
+  const routePath = document.createElementNS("http://www.w3.org/2000/svg", "path");
+  let routeLen = 0;
+
   function positionArt() {
     const centers = rows.map(row => row.offsetTop + row.offsetHeight / 2);
     let route = `M26 ${centers.at(-1)}`;
@@ -14,7 +18,8 @@ export function setupLivingMarks() {
       const end = i % 2 ? 28 : 26;
       route += ` C${end} ${y + h * .75} ${x} ${y + h * 39 / 72} ${x} ${y + h / 2} S${end} ${y + h / 4} ${end} ${y}`;
     }
-    past.style.setProperty("--route", `path("${route}")`);
+    routePath.setAttribute("d", route);
+    routeLen = routePath.getTotalLength();
     for (const anchor of closing.querySelectorAll(".inline-org, .dog-link")) {
       const box = anchor.getBoundingClientRect();
       const center = box.left + box.width / 2;
@@ -29,6 +34,49 @@ export function setupLivingMarks() {
   layout.observe(closing);
   layout.observe(document.documentElement);
   document.fonts.ready.then(positionArt);
+
+  // Drive the Mini Cooper with transforms instead of CSS offset-path, which can
+  // stall at (0, 0) on iOS Safari.
+  const motion = matchMedia("(prefers-reduced-motion: reduce)");
+  if (mini && !motion.matches) {
+    const duration = 10500;
+    const hw = 10.5;
+    const hh = 6;
+    let raf = 0;
+    let visible = true;
+    const start = performance.now();
+    const tick = (now) => {
+      if (motion.matches || !visible) {
+        raf = 0;
+        return;
+      }
+      if (routeLen > 0) {
+        const t = ((now - start) % duration) / duration;
+        const d = t * routeLen;
+        const pt = routePath.getPointAtLength(d);
+        const p2 = routePath.getPointAtLength(Math.min(routeLen, d + 1.5));
+        const p1 = routePath.getPointAtLength(Math.max(0, d - 1.5));
+        const angle = Math.atan2(p2.y - p1.y, p2.x - p1.x) * (180 / Math.PI);
+        const opacity = t < 0.05 ? t / 0.05 : t > 0.93 ? Math.max(0, (1 - t) / 0.07) : 1;
+        mini.style.transform = `translate3d(${(pt.x - hw).toFixed(2)}px, ${(pt.y - hh).toFixed(2)}px, 0) rotate(${angle.toFixed(2)}deg)`;
+        mini.style.opacity = opacity.toFixed(3);
+      }
+      raf = requestAnimationFrame(tick);
+    };
+    const startLoop = () => {
+      if (!raf && visible && !motion.matches) raf = requestAnimationFrame(tick);
+    };
+    const obs = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      if (visible) startLoop();
+    });
+    obs.observe(past);
+    motion.addEventListener("change", () => {
+      if (motion.matches) mini.style.opacity = "0";
+      else startLoop();
+    });
+    startLoop();
+  }
 
   const emailLink = document.querySelector('#index .contacts a[href^="mailto:"]');
   if (!emailLink) return;
