@@ -1,4 +1,5 @@
 import { examples } from "./ben-examples.js?v=4";
+import { openSheet, closeSheet } from "./sheet-motion.js";
 
 const researchSlides = "https://docs.google.com/presentation/d/1Mn7j3xzLRfucCns8KI3s4tnWP8iLHARsdyeuJLJgjqY/preview";
 const aiMusicSlides = "https://docs.google.com/presentation/d/1uOOyRt68oe2vGLUvRXieuuiPVR2yMrdOMaueVZBgDp8/preview";
@@ -375,7 +376,7 @@ export function setupExperience(entries, pageTitle, replayIcon) {
       content.append(list);
     }
     document.title = `${entry.name} — Benjamin Garcia`;
-    sheet.showModal();
+    openSheet(sheet);
     company.focus({ preventScroll: true });
     sheet.scrollTop = history.state?.sheetY || 0;
   }
@@ -384,12 +385,13 @@ export function setupExperience(entries, pageTitle, replayIcon) {
   function hide() {
     content.querySelector("video")?.pause();
     const iframe = content.querySelector("iframe");
-    if (iframe) iframe.src = "about:blank";
     if (embedListener) {
       window.removeEventListener("message", embedListener);
       embedListener = null;
     }
-    sheet.close();
+    closeSheet(sheet, () => {
+      if (iframe) iframe.src = "about:blank";
+    });
     document.title = pageTitle;
   }
 
@@ -398,11 +400,12 @@ export function setupExperience(entries, pageTitle, replayIcon) {
     const id = params.get("experience");
     if (rows.has(id)) {
       // Returning from an essay: wait until the reader has restored the index.
-      if (!document.getElementById("index").hidden && !sheet.open) render(id);
+      if (!document.getElementById("index").hidden && (!sheet.open || sheet.classList.contains("closing-sheet"))) render(id);
     } else if (sheet.open) hide();
   }
 
   function dismiss() {
+    if (sheet.classList.contains("closing-sheet")) return;
     if (history.state?.fromIndex) history.back();
     else {
       history.replaceState({ y: scrollY }, "", "/");

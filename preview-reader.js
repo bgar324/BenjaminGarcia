@@ -1,3 +1,5 @@
+import { openSheet, closeSheet } from "./sheet-motion.js";
+
 // Reuse the original project essays and diagrams without loading their page shell.
 const essays = new Map();
 function essay(item) {
@@ -230,7 +232,7 @@ export function setupReader(entries, player, home = "/preview", renderLinks) {
       if (item || !sheet) reader.hidden = !item;
       document.title = item ? `${item.name} — Benjamin Garcia` : pageTitle;
       if (item) {
-        if (sheet && !sheet.open) sheet.showModal();
+        if (sheet) openSheet(sheet);
         render(item, content);
       }
       else {
@@ -242,12 +244,14 @@ export function setupReader(entries, player, home = "/preview", renderLinks) {
         }
         if (sheet) {
           reader.querySelector("video")?.pause();
-          sheet.close();
+          closeSheet(sheet, () => {
+            if (!initial && !active) (origin || row)?.focus({ preventScroll: true });
+          });
         } else reader.replaceChildren();
       }
       (item ? scrollTarget : window).scrollTo(0, history.state?.y || 0);
       const target = item ? (sheet || reader).querySelector(".identity") : origin || row;
-      if (!initial) target?.focus({ preventScroll: true });
+      if (!initial && (item || !sheet)) target?.focus({ preventScroll: true });
     };
     if (sheet || initial || !motion.matches || !document.startViewTransition) {
       swap();
@@ -296,6 +300,7 @@ export function setupReader(entries, player, home = "/preview", renderLinks) {
     } else dismiss();
   };
   function dismiss() {
+    if (sheet?.classList.contains("closing-sheet")) return;
     if (history.state?.depth) {
       history.replaceState({ ...history.state, y: scrollRoot.scrollTop }, "", location.href);
       history.go(-history.state.depth);

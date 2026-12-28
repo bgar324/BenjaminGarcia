@@ -1126,9 +1126,11 @@ html:has(.sheet[open]) {
 .sheet[open] {
   translate: 0 0;
 }
-#experience.club-sheet {
-  height: auto;
-  max-height: 85dvh;
+@media (width > 640px) {
+  #experience.club-sheet {
+    height: auto;
+    max-height: 85dvh;
+  }
 }
 .club-sheet .sheet-content {
   padding-block: 36px max(56px, env(safe-area-inset-bottom));
@@ -1523,7 +1525,39 @@ html:has(.sheet[open]) {
     inset: 0;
     height: 100dvh;
     border-radius: 0;
+    transition: none;
+    --slide: 500ms cubic-bezier(0.32, 0.72, 0, 1);
   }
+  .sheet::backdrop {
+    transition: none;
+    background: rgb(0 0 0 / 20%);
+    backdrop-filter: blur(2px);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .sheet[open] {
+      animation: slide-in var(--slide);
+    }
+    .sheet[open].closing-sheet {
+      animation: slide-out var(--slide) forwards;
+      pointer-events: none;
+    }
+    .sheet[open]::backdrop {
+      animation: shade-in var(--slide);
+    }
+    .sheet[open].closing-sheet::backdrop {
+      animation: shade-out var(--slide) forwards;
+    }
+  }
+  @keyframes slide-in {
+    from { transform: translate3d(0, 100%, 0); }
+    to { transform: translate3d(0, 0, 0); }
+  }
+  @keyframes slide-out {
+    from { transform: var(--slide-start); }
+    to { transform: translate3d(0, 100%, 0); }
+  }
+  @keyframes shade-in { from { opacity: 0; } }
+  @keyframes shade-out { to { opacity: 0; } }
   .sheet > header {
     padding-top: env(safe-area-inset-top);
   }

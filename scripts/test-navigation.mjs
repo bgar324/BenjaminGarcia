@@ -67,6 +67,37 @@ test("homepage loads cleanly at / without noindex or horizontal overflow", async
   assert.deepEqual(errors, []);
 });
 
+test("phone sheets slide both ways and respect reduced motion", async t => {
+  const page = await browser.newPage({ viewport: { width: 390, height: 844 }, hasTouch: true });
+  t.after(() => page.close());
+  await page.goto(base + "/");
+  await page.evaluate(() => {
+    window.slides = [];
+    document.addEventListener("animationend", event => {
+      if (event.target.matches(".sheet") && event.animationName.startsWith("slide-"))
+        window.slides.push([event.animationName, event.elapsedTime]);
+    });
+  });
+  for (const selector of ["#lindy", "#hack"]) {
+    await page.tap(selector);
+    const sheet = page.locator(".sheet[open]");
+    await sheet.waitFor();
+    await sheet.evaluate(el => Promise.all(el.getAnimations().map(a => a.finished)));
+    assert.equal(await sheet.evaluate(el => el.getBoundingClientRect().top), 0);
+    await sheet.locator(".sheet-bar > button").tap();
+    await sheet.waitFor({ state: "detached" });
+    assert.deepEqual(await page.evaluate(() => window.slides.splice(0)), [
+      ["slide-in", 0.5], ["slide-out", 0.5],
+    ]);
+  }
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.tap("#lindy");
+  assert.equal(await page.locator("#article[open]").evaluate(el => el.getAnimations().length), 0);
+  await page.keyboard.press("Escape");
+  await page.locator("#article[open]").waitFor({ state: "detached" });
+  assert.deepEqual(await page.evaluate(() => window.slides), []);
+});
+
 test("article sheets open, close with Escape, and keep pointer vs keyboard focus clean", async t => {
   const context = await browser.newContext({ viewport: { width: 1280, height: 900 } });
   t.after(() => context.close());
