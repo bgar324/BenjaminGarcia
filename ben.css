@@ -1520,7 +1520,12 @@ html:has(.sheet[open]) {
 }
 @media (max-width: 640px) {
   .sheet {
-    height: 92dvh;
+    inset: 0;
+    height: 100dvh;
+    border-radius: 0;
+  }
+  .sheet > header {
+    padding-top: env(safe-area-inset-top);
   }
   .sheet-bar {
     gap: 4px;
