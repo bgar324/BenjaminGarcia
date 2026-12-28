@@ -3,7 +3,7 @@
   "framework": null,
   "buildCommand": null,
   "installCommand": null,
-  "outputDirectory": null,
+  "outputDirectory": "public",
   "cleanUrls": true,
   "redirects": [
     {
@@ -27,9 +27,23 @@
       "permanent": true
     }
   ],
+  "rewrites": [
+    {
+      "source": "/resume.pdf",
+      "destination": "/assets/documents/resume.pdf"
+    },
+    {
+      "source": "/policyc.pdf",
+      "destination": "/assets/documents/policyc.pdf"
+    },
+    {
+      "source": "/perspectevolver.pdf",
+      "destination": "/assets/documents/perspectevolver.pdf"
+    }
+  ],
   "headers": [
     {
-      "source": "/static/(.*)\\.(png|svg|ico|webp|woff2)",
+      "source": "/assets/(.*)\\.(png|svg|ico|webp|jpg|woff2|mp4)",
       "headers": [
         {
           "key": "Cache-Control",
@@ -38,7 +52,16 @@
       ]
     },
     {
-      "source": "/(.*)\\.(css|js|pdf)",
+      "source": "/(styles|scripts)/(.*)\\.(css|js)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=0, must-revalidate"
+        }
+      ]
+    },
+    {
+      "source": "/(.*)\\.pdf",
       "headers": [
         {
           "key": "Cache-Control",

@@ -1,0 +1,199 @@
+main[hidden] {
+  display: none !important;
+}
+#reader {
+  display: block;
+  width: min(504px, calc(100% - 40px));
+  margin: var(--top) auto 80px;
+}
+.return {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--body);
+  padding: 10px 0;
+  margin: -10px 0 26px;
+  transition: color 0.16s;
+}
+.return:hover {
+  color: var(--ink);
+}
+.return span {
+  transition: transform 0.18s ease-out;
+}
+.return:hover span {
+  transform: translateX(-3px);
+}
+.identity {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  width: fit-content;
+  outline: none;
+}
+.writing {
+  margin-top: 32px;
+  line-height: 1.7;
+  font-size: 15px;
+  color: #525252;
+  overflow-wrap: anywhere;
+  text-wrap: pretty;
+}
+.writing h2 {
+  display: block;
+  color: var(--ink);
+  font-size: 16px;
+  letter-spacing: -0.025em;
+  line-height: 1.4;
+  font-weight: 600;
+  margin: 32px 0 10px;
+}
+.writing h2:after {
+  display: none;
+}
+.writing .headline {
+  font-size: 23px;
+  line-height: 1.25;
+  letter-spacing: -0.035em;
+  margin: 0 0 12px;
+  text-wrap: balance;
+}
+.writing .date {
+  color: var(--body);
+  font-size: 14px;
+  margin-top: -6px;
+}
+.writing p + p {
+  margin-top: 16px;
+}
+.writing video,
+.writing img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 10px;
+  background: #f8f8f8;
+}
+.writing video {
+  aspect-ratio: 16/9;
+  object-fit: contain;
+  margin: 24px 0;
+  background: white;
+}
+.writing video:is([src="/assets/videos/annie.mp4"], [src="/assets/videos/logit.mp4"]) {
+  aspect-ratio: 4/3;
+}
+.writing figure {
+  margin: 26px 0;
+}
+.writing figcaption {
+  margin-top: 10px;
+  color: var(--body);
+  font-size: 13px;
+  line-height: 1.5;
+}
+.writing fieldset {
+  min-width: 0;
+  padding: 0;
+  border: none;
+  margin: 24px 0;
+}
+.writing .visually-hidden,
+.article-chart-control {
+  position: absolute;
+  clip-path: inset(50%);
+  width: 1px;
+  height: 1px;
+}
+.article-chart-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  font-size: 13px;
+  color: var(--body);
+}
+.article-chart-tabs label {
+  cursor: pointer;
+  padding: 4px 0;
+}
+.article-chart-tabs label:hover,
+.article-chart-tabs label.selected {
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.writing fieldset:has(input:focus-visible) .article-chart-tabs {
+  outline: 1.5px solid var(--focus, #6e6c65);
+  outline-offset: 2px;
+}
+.sources {
+  margin-top: 28px;
+  display: flex;
+  gap: 16px;
+  font-size: 14px;
+  flex-wrap: wrap;
+}
+.sources a {
+  color: var(--ink);
+  text-decoration: underline dotted #ccc;
+  text-underline-offset: 4px;
+}
+.sources a:hover {
+  text-decoration-style: solid;
+}
+.end {
+  border-top: 1px solid var(--line);
+  margin-top: 36px;
+  padding-top: 24px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .travel .icon,
+  body:has(.travel) .identity .icon {
+    view-transition-name: work-icon;
+  }
+  .travel > :is(.text, .position),
+  body:has(.travel) .identity > :is(.text, .position) {
+    view-transition-name: work-label;
+  }
+  ::view-transition-group(work-icon),
+  ::view-transition-group(work-label) {
+    animation-duration: 380ms;
+    animation-timing-function: cubic-bezier(0.22, 0.76, 0.2, 1);
+  }
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    mix-blend-mode: normal;
+  }
+  ::view-transition-old(root) {
+    animation: leave 135ms ease-out both;
+  }
+  ::view-transition-new(root) {
+    animation: enter 270ms 100ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+  :root[data-reading="out"]::view-transition-new(root) {
+    animation-name: restore;
+  }
+  @keyframes leave {
+    to {
+      opacity: 0;
+    }
+  }
+  @keyframes enter {
+    from {
+      opacity: 0;
+      transform: translateY(7px);
+    }
+  }
+  @keyframes restore {
+    from {
+      opacity: 0;
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .return,
+  .return span,
+  .row {
+    transition: none;
+  }
+}

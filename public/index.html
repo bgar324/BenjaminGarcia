@@ -1,0 +1,812 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <title>Benjamin Garcia</title>
+    <meta name="description" content="Software engineer and UCLA CS student researching multi-agent systems at the HCI Lab. Previously Lindy, Meta, Bonterra, Todd Agriscience, and TensorStax." />
+    <meta name="color-scheme" content="light dark" />
+    <script>
+      try {
+        if (localStorage.getItem("coast-theme") === "night") document.documentElement.classList.add("night");
+      } catch {}
+    </script>
+    <meta name="referrer" content="origin-when-cross-origin" />
+    <meta name="author" content="Benjamin Garcia" />
+    <link rel="canonical" href="https://www.bentgarcia.com/" />
+    <link rel="icon" href="/favicon.ico?v=dog-20261101" sizes="16x16 32x32 48x48 64x64" />
+    <link rel="icon" type="image/png" href="/assets/icons/favicon-dog-32.png" sizes="32x32" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/apple-touch-icon-dog.png" />
+    <link rel="manifest" href="/manifest.webmanifest?v=dog-20261101" />
+    <link rel="preconnect" href="https://player.vimeo.com" crossorigin />
+    <link rel="preconnect" href="https://i.vimeocdn.com" crossorigin />
+    <link
+      rel="preload"
+      as="font"
+      type="font/woff2"
+      href="/assets/fonts/OpenRunde-Medium.woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="/styles/reader.css?v=4" />
+    <link rel="stylesheet" href="/styles/home.css?v=119" />
+    <link rel="stylesheet" href="/styles/policyc.css?v=4" />
+    <link rel="stylesheet" href="/styles/coast.css" />
+    <script type="module" src="/scripts/coast.js"></script>
+    <script type="module" src="/scripts/main.js?v=70"></script>
+    <meta name="theme-color" content="#ffffff" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:url" content="https://www.bentgarcia.com/" />
+    <meta property="og:title" content="Benjamin Garcia" />
+    <meta property="og:description" content="Software engineer and UCLA CS student researching multi-agent systems at the HCI Lab. Previously Lindy, Meta, Bonterra, Todd Agriscience, and TensorStax." />
+    <meta property="og:site_name" content="Benjamin Garcia" />
+    <meta property="og:image" content="https://www.bentgarcia.com/assets/images/og-king.png?v=8" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Benjamin Garcia. Software engineer in Los Angeles. King's face appears beside the headline." />
+    <meta name="twitter:image" content="https://www.bentgarcia.com/assets/images/og-king.png?v=8" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Benjamin Garcia" />
+    <meta name="twitter:description" content="Software engineer and UCLA CS student researching multi-agent systems at the HCI Lab. Previously Lindy, Meta, Bonterra, Todd Agriscience, and TensorStax." />
+    <meta name="format-detection" content="address=no,email=no,telephone=no" />
+    <script type="application/ld+json">
+      [
+        {
+          "@context": "https://schema.org",
+          "@type": "Person",
+          "name": "Benjamin Garcia",
+          "url": "https://www.bentgarcia.com",
+          "email": "mailto:bentgarcia05@gmail.com",
+          "jobTitle": "Software Engineer",
+          "description": "Software engineer and UCLA CS student researching multi-agent systems at the HCI Lab. Previously Lindy, Meta, Bonterra, Todd Agriscience, and TensorStax.",
+          "sameAs": ["https://github.com/bgar324", "https://www.linkedin.com/in/btgarcia05/"],
+          "homeLocation": { "@type": "Place", "name": "Los Angeles, California, United States" }
+        },
+        {
+          "@context": "https://schema.org",
+          "@type": "WebSite",
+          "name": "Benjamin Garcia",
+          "url": "https://www.bentgarcia.com",
+          "description": "Software engineer and UCLA CS student researching multi-agent systems at the HCI Lab. Previously Lindy, Meta, Bonterra, Todd Agriscience, and TensorStax.",
+          "inLanguage": "en-US",
+          "author": { "@type": "Person", "name": "Benjamin Garcia" }
+        }
+      ]
+    </script>
+  </head>
+  <body>
+    <svg aria-hidden="true" width="0" height="0" style="position:absolute;overflow:hidden;pointer-events:none">
+  <defs>
+    <linearGradient id="ks-coral" x2="0" y2="1"><stop stop-color="#ffac76"/><stop offset="1" stop-color="#fa694c"/></linearGradient>
+    <linearGradient id="ks-sky" x2=".15" y2="1"><stop stop-color="#74c2ff"/><stop offset="1" stop-color="#347dee"/></linearGradient>
+    <linearGradient id="ks-sea" x2=".15" y2="1"><stop stop-color="#6edcc5"/><stop offset="1" stop-color="#22b99e"/></linearGradient>
+    <linearGradient id="ks-blue" x2=".2" y2="1"><stop stop-color="#87baff"/><stop offset="1" stop-color="#506bea"/></linearGradient>
+    <linearGradient id="ks-lime" x2="0" y2="1"><stop stop-color="#89dc86"/><stop offset="1" stop-color="#32bc80"/></linearGradient>
+    <linearGradient id="ks-rose" x2=".25" y2="1"><stop stop-color="#ff9aae"/><stop offset="1" stop-color="#e75783"/></linearGradient>
+    <linearGradient id="ks-gold" x2=".1" y2="1"><stop stop-color="#ffda60"/><stop offset="1" stop-color="#ffa527"/></linearGradient>
+    <linearGradient id="ks-bridge-coral" gradientUnits="userSpaceOnUse" x1="0" y1="10" x2="0" y2="62"><stop stop-color="#ffac76"/><stop offset="1" stop-color="#fa694c"/></linearGradient>
+  </defs>
+  <symbol id="ks-lindy" viewBox="0 0 80 80">
+    <!-- White die-cut sticker border -->
+    <g fill="white" stroke="white" stroke-width="9" stroke-linejoin="round" stroke-linecap="round">
+      <rect x="14" y="11" width="12.5" height="48" rx="3.2"/>
+      <rect x="44.5" y="11" width="12.5" height="48" rx="3.2"/>
+      <rect x="5" y="42.5" width="61" height="9" rx="4.5"/>
+      <path d="M14.5 16 Q 11.8 34 7 43.4 L15 44 Z"/>
+      <path d="M56.5 16 Q 59.2 34 64 43.4 L56 44 Z"/>
+      <path fill="none" d="M23.5 17.5 Q 35.5 39 47.5 17.5"/>
+      <rect x="21" y="29" width="29" height="16" stroke="none"/>
+    </g>
+    <!-- Solid coral-orange Golden Gate silhouette -->
+    <g fill="url(#ks-bridge-coral)">
+      <rect x="14" y="11" width="12.5" height="48" rx="3.2"/>
+      <rect x="44.5" y="11" width="12.5" height="48" rx="3.2"/>
+      <rect x="5" y="42.5" width="61" height="9" rx="4.5"/>
+      <path d="M14.5 16 Q 11.8 34 7 43.4 L15 44 Z"/>
+      <path d="M56.5 16 Q 59.2 34 64 43.4 L56 44 Z"/>
+      <path fill="none" stroke="url(#ks-bridge-coral)" stroke-width="5.2" stroke-linecap="round" d="M23.5 17.5 Q 35.5 39 47.5 17.5"/>
+    </g>
+    <!-- Clean chunky tower openings -->
+    <g fill="white">
+      <rect x="17.85" y="16.5" width="4.8" height="9.2" rx="2.1"/>
+      <rect x="17.85" y="29.5" width="4.8" height="9.2" rx="2.1"/>
+      <rect x="48.35" y="16.5" width="4.8" height="9.2" rx="2.1"/>
+      <rect x="48.35" y="29.5" width="4.8" height="9.2" rx="2.1"/>
+    </g>
+  </symbol>
+  <symbol id="ks-plane-badge" viewBox="0 0 80 80">
+    <circle cx="59" cy="56" r="16.5" fill="url(#ks-sky)" stroke="white" stroke-width="4.5"/>
+  </symbol>
+  <symbol id="ks-research" viewBox="0 0 80 80">
+    <path d="M27 7C12 7 3 16 3 28c0 6 3 12 8 16l-2 8q-.6 3 2.5 2L24 48C40 50 54 41 54 28 54 16 43 7 27 7Z" fill="url(#ks-sea)" stroke="white" stroke-width="5" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="ks-reply" viewBox="0 0 80 80">
+    <g transform="rotate(17 55 50)">
+      <path d="M53 30c14 0 24 8 24 19 0 6-3 11-8 15l2 7q.6 3-2.5 2L57 68C42 70 29 61 29 49c0-11 10-19 24-19Z" fill="url(#ks-blue)" stroke="white" stroke-width="4.5" stroke-linejoin="round"/>
+    </g>
+  </symbol>
+  <symbol id="ks-logit" viewBox="0 0 80 80">
+    <!-- White die-cut backing behind the cover for the outer ring loops -->
+    <path d="M7.5 21h9M7.5 34h9M7.5 47h9M7.5 60h9" stroke="white" stroke-width="8" stroke-linecap="round"/>
+    <rect x="12" y="6" width="53" height="68" rx="11" fill="url(#ks-blue)" stroke="white" stroke-width="5"/>
+    <!-- Spine punch holes -->
+    <g fill="#3a52b8">
+      <circle cx="19.5" cy="21" r="2.8"/>
+      <circle cx="19.5" cy="34" r="2.8"/>
+      <circle cx="19.5" cy="47" r="2.8"/>
+      <circle cx="19.5" cy="60" r="2.8"/>
+    </g>
+    <!-- Clean rings terminating inside each punch hole -->
+    <path d="M7.5 21h12M7.5 34h12M7.5 47h12M7.5 60h12" stroke="#6c7fd6" stroke-width="3.2" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="ks-barbell" viewBox="0 0 80 80">
+    <g stroke="white" stroke-linecap="round" fill="none">
+      <path d="M28 34h26M33 26v16M49 26v16" stroke-width="5"/>
+      <path d="M26 30v8M56 30v8" stroke-width="4"/>
+    </g>
+  </symbol>
+  <symbol id="ks-done" viewBox="0 0 80 80">
+    <circle cx="60" cy="58" r="16" fill="url(#ks-lime)" stroke="white" stroke-width="4.5"/>
+  </symbol>
+  <symbol id="ks-policyc" viewBox="0 0 80 80">
+    <rect x="4" y="10" width="66" height="54" rx="13" stroke="white" stroke-width="5" fill="url(#ks-rose)"/>
+  </symbol>
+  <symbol id="ks-coin" viewBox="0 0 80 80">
+    <g transform="rotate(20 60 57)">
+      <circle cx="60" cy="57" r="17" fill="url(#ks-gold)" stroke="white" stroke-width="4.5"/>
+      <path d="M64.5 51.5C62 49 55 49.7 55 53.5c0 4.6 10 2.1 10 7 0 4.1-7 4.7-10 2M60 47.8v18.4" stroke="white" stroke-width="3.2" stroke-linecap="round" fill="none"/>
+    </g>
+  </symbol>
+</svg>
+    <main id="index">
+      <header>
+        <h1>Benjamin Garcia</h1>
+        <p class="byline">Software engineer in Los&nbsp;Angeles</p>
+        <div class="intro">
+          <p>
+            I study computer science at UCLA. I’ve always enjoyed making things, and I’m particularly
+            interested in how software feels to use.
+          </p>
+          <p>
+            This past summer, I was in San Francisco working on
+            <a href="/?work=lindy">Teammate at&nbsp;Lindy</a>. Lately, I’ve been exploring AI agents as
+            interfaces to complex systems, especially when the information people need is scattered across
+            different tools.
+          </p>
+          <p>
+            I’m currently an undergraduate researcher at UCLA’s
+            <a href="https://hci.ucla.edu/">Human-Computer Interaction Lab</a>, where I recently co-authored
+            <a href="https://arxiv.org/abs/2612.39896">AgentAgora</a>.
+          </p>
+        </div>
+      </header>
+      <section aria-labelledby="work-title">
+        <div class="section-title"><h2 id="work-title">Work & writing</h2></div>
+        <div id="stories">
+          <div class="entry">
+            <a class="story" id="annie" href="/?work=annie">
+              <span class="icon object annie" aria-hidden="true"
+                ><i></i>
+                <svg class="typing" viewBox="0 0 54 49" fill="white">
+                  <circle cx="16" cy="22" r="3.2" />
+                  <circle cx="27" cy="22" r="3.2" />
+                  <circle cx="38" cy="22" r="3.2" />
+                </svg>
+              </span>
+              <span class="text"
+                ><strong>My $0.20-a-week personal assistant</strong
+                ><span class="meta">Annie <span>·</span> iMessage Assistant</span></span
+              >
+            </a>
+          </div>
+          <div class="entry">
+            <a class="story" id="lindy" href="/?work=lindy">
+              <span class="icon object lindy" aria-hidden="true"
+                ><svg viewBox="0 0 80 80">
+                  <use href="#ks-lindy"></use>
+                  <use href="#ks-plane-badge"></use>
+                </svg><span class="plane-window" aria-hidden="true">
+                  <svg class="badge-plane" viewBox="-14.25 -14.25 28.5 28.5">
+                    <path
+                      transform="rotate(-38) scale(0.8) translate(2.27 0)"
+                      fill="white"
+                      stroke="white"
+                      stroke-width="1.2"
+                      stroke-linejoin="round"
+                      d="M9.6 0c0-1.55-2-2.2-4.8-2.2H1L-2.7-9.2a1.4 1.4 0 0 0-2.5.7L-3.4-2.2H-6.8l-2-2.7a1 1 0 0 0-1.7.6L-10.2 0l-.3 4.3a1 1 0 0 0 1.7.6l2-2.7h3.4l-1.8 6.3a1.4 1.4 0 0 0 2.5.7L1 2.2h3.8C7.6 2.2 9.6 1.55 9.6 0Z"
+                    />
+                  </svg>
+                </span></span
+              >
+              <span class="text"
+                ><strong>My summer building AI agents in San Francisco</strong
+                ><span class="meta">Lindy <span>·</span> Summer 2026</span></span
+              >
+            </a>
+          </div>
+          <div class="entry">
+            <a class="story" id="research" href="/?work=research">
+              <span class="icon object research" aria-hidden="true"
+                ><svg viewBox="0 0 80 80">
+                  <use href="#ks-research"></use>
+                  <path
+                    class="surprised"
+                    d="M18 22v6m12-6v6"
+                    stroke="white"
+                    stroke-width="5.5"
+                    stroke-linecap="round"
+                  />
+                  <use href="#ks-reply"></use>
+                  <g transform="rotate(17 55 50)">
+                    <g class="skeptical" stroke="white" stroke-width="5.5" stroke-linecap="round">
+                      <path d="M46 46v5" />
+                      <path d="M57 46v5" />
+                    </g>
+                  </g></svg
+              ></span>
+              <span class="text"
+                ><strong>Building a panel of AI agents for researchers</strong
+                ><span class="meta">UCLA HCI <span>·</span> CHI 2027</span></span
+              >
+            </a>
+          </div>
+          <div class="entry">
+            <a class="story" id="logit" href="/?work=logit">
+              <span class="icon object logit" aria-hidden="true"
+                ><svg viewBox="0 0 80 80">
+                  <use href="#ks-logit"></use>
+                  <use class="barbell" href="#ks-barbell"></use>
+                  <g class="logged">
+                    <use href="#ks-done"></use>
+                    <g
+                      stroke="white"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="3.5"
+                      fill="none"
+                    >
+                      <path class="rep-one" d="M56 54l5-4v16" />
+                      <path class="rep-two" d="M55 54c1-6 11-5 10 1-.5 4-8 6-10 11h10" />
+                    </g>
+                    <path
+                      class="tick"
+                      pathLength="1"
+                      d="M53 58l5 5 9-11"
+                      stroke="white"
+                      stroke-width="4.3"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      fill="none"
+                    />
+                  </g></svg
+              ></span>
+              <span class="text"
+                ><strong>Moving my workouts out of Apple Notes</strong
+                ><span class="meta">Logit <span>·</span> Journal</span></span
+              >
+            </a>
+          </div>
+          <div class="entry">
+            <a class="story" id="policyc" href="/?work=policyc">
+              <span class="icon object policyc" aria-hidden="true"
+                ><svg viewBox="0 0 80 80">
+                  <use href="#ks-policyc"></use>
+                  <g
+                    class="prompt-lines"
+                    stroke="white"
+                    stroke-width="4.2"
+                    stroke-linecap="round"
+                    fill="none"
+                  >
+                    <path class="prompt-1" d="M19 22h36" />
+                    <path class="prompt-2" d="M19 31.5h36" />
+                    <path class="prompt-3" d="M19 41h21" />
+                    <path class="prompt-4" d="M19 50.5h18" />
+                  </g>
+                  <use class="coin-extra" href="#ks-coin"></use>
+                  <use class="coin" href="#ks-coin"></use>
+                  <path
+                    class="glint"
+                    fill="#ffbb30"
+                    stroke="white"
+                    stroke-width="1.5"
+                    d="M74 7Q75 15 82 16Q75 17 74 25Q73 17 66 16Q73 15 74 7Z"
+                  /></svg
+              ></span>
+              <span class="text"
+                ><strong>Why cutting 95% of a prompt isn’t enough</strong
+                ><span class="meta">PolicyC <span>·</span> Policy Compiler</span></span
+              >
+            </a>
+          </div>
+        </div>
+      </section>
+      <section aria-labelledby="past-title">
+        <div class="section-title"><h2 id="past-title">Experience</h2></div>
+        <div id="past">
+          <a class="line" href="/?experience=research"
+            ><span class="souvenir" aria-hidden="true">
+              <svg viewBox="0 0 64 64">
+                <defs>
+                  <linearGradient id="royce-brick" x2="0" y2="1">
+                    <stop stop-color="#f7ae82"/><stop offset="1" stop-color="#d37955"/>
+                  </linearGradient>
+                </defs>
+                <path fill="white" d="M18 14h28v15H18z"/>
+                <g class="clouds" fill="#a8dcff" stroke="white" stroke-width="4" stroke-linejoin="round" paint-order="stroke">
+                  <path class="cloud-main" d="M25 19.5a3.6 3.6 0 0 1 2.7-6.4 5.2 5.2 0 0 1 9.5 1 2.9 2.9 0 0 1 .3 5.4Z"/>
+                </g>
+                <path fill="url(#royce-brick)" stroke="white" stroke-width="7" paint-order="stroke" stroke-linejoin="round" d="M5 57V6h14v21l13-5 13 5V7h14v50Z"/>
+                <path stroke="#9b4935" stroke-width="2.6" stroke-linecap="round" fill="none" d="M4 6h16m24 1h16M19 27l13-5 13 5"/>
+                <!-- Royce Hall's upper loggias have three openings at left, two at right. -->
+                <path fill="#ffe0af" d="M6 9h12v11H6zm40 1h12v11H46zM19 41h26v15H19z"/>
+                <path stroke="#713d32" stroke-width="2.6" stroke-linecap="round" d="M8.3 18v-6m3.7 6v-6m3.7 6v-6"/>
+                <path stroke="#713d32" stroke-width="3.6" stroke-linecap="round" d="M49.2 18.6v-5.5m5.6 5.5v-5.5"/>
+                <path stroke="#ffce9e" stroke-width="1.6" d="M5 21h14M45 22h14M5 36h14M45 36h14M10 21v26m4-26v26m38-25v25"/>
+                <path stroke="#88452f" stroke-width="2.1" stroke-linecap="round" d="M16.5 26v4M7.5 40v3m41-3v3"/>
+                <path fill="#773f34" d="M20 40v-6a3 3 0 0 1 6 0v6zm8 0v-8a4 4 0 0 1 8 0v8zm10 0v-6a3 3 0 0 1 6 0v6zM20 56v-8a3 3 0 0 1 6 0v8zm8 0v-8a4 4 0 0 1 8 0v8zm10 0v-8a3 3 0 0 1 6 0v8zM8 56v-5a2 2 0 0 1 4 0v5zm5 0v-5a2 2 0 0 1 4 0v5z"/>
+                <path stroke="#fff0c9" stroke-width="2" d="M5 57h54M19 42h26"/>
+              </svg>
+              <span class="icon mark brand hci"></span></span
+            ><span class="position"
+              ><strong>UCLA HCI Research</strong><span>Undergraduate Researcher</span></span
+            ><span class="dates">Oct ’25 – Now</span
+            ></a
+          >
+          <a class="line" href="/?experience=lindy"
+            ><span class="souvenir" aria-hidden="true">
+              <svg class="sf-skyline" viewBox="0 0 64 64">
+                <defs>
+                  <linearGradient id="sf-dusk" class="sf-dusk" x2="0" y2="1">
+                    <stop stop-color="#ffbd76"/><stop offset=".6" stop-color="#ff7860"/><stop offset="1" stop-color="#e05579"/>
+                  </linearGradient>
+                  <linearGradient id="sf-bay" class="sf-bay" x2="0" y2="1">
+                    <stop stop-color="#77d5ed"/><stop offset="1" stop-color="#438de2"/>
+                  </linearGradient>
+                  <linearGradient id="sf-tower" x1="0" y1="0" x2="1" y2="0">
+                    <stop stop-color="#b5dcff"/><stop offset=".42" stop-color="#7ba7df"/><stop offset=".58" stop-color="#5168a0"/><stop offset="1" stop-color="#3a4878"/>
+                  </linearGradient>
+                  <clipPath id="sf-tower-clip">
+                    <path d="M38.8 43C38.6 29 39.2 14 40.6 7.8Q44.5 5.4 48.4 7.8C49.8 14 50.4 29 50.2 43Z"/>
+                  </clipPath>
+                  <clipPath id="sf-pyr-clip">
+                    <path d="M12.5 44 19.6 8.5h.8L27.5 44Z"/>
+                  </clipPath>
+                </defs>
+                <path fill="white" stroke="white" stroke-width="7" stroke-linejoin="round" d="M4 46V36h3a25 25 0 0 1 10-22L20 3l2.2 8.2q8.2-4.2 17-1.6Q44.5 3 49.4 7.6L51 16q6.8 6.5 6 18v12Q32 72 4 46Z"/>
+                <path fill="url(#sf-dusk)" d="M7 34a25 25 0 0 1 50 0v10H7Z"/>
+                <g class="sf-stars" fill="#fff8df" opacity="0">
+                  <circle cx="27" cy="16" r="1.1"/>
+                  <circle cx="35" cy="13" r=".8"/>
+                  <circle cx="32" cy="21" r=".9"/>
+                </g>
+                <circle class="sf-sun" cx="32" cy="24" r="7.5" fill="#fff3a5"/>
+                <path fill="#956184" d="M7 36l8-6 12 5 7-6 10 4 9-8 4 4v15H7Z"/>
+                <!-- Transamerica Pyramid -->
+                <g>
+                  <!-- Spire & beacon -->
+                  <path fill="#f5d5a1" d="M19.2 10.6 20 3l.8 7.6Z"/>
+                  <path fill="#6d5d91" d="M20 3v7.6h.8Z"/>
+                  <circle cx="20" cy="3.2" r=".75" fill="#ffd991"/>
+                  <!-- Side wings connected cleanly into the pyramid body -->
+                  <path fill="#f2d9af" d="M13.6 38v-17l6.4-2V38Z"/>
+                  <path fill="#524673" d="M26.4 38v-17L20 19V38Z"/>
+                  <path stroke="#b69f88" stroke-width=".6" d="M14.2 24h2.6m-2.6 4h2.4m-2.4 4h2.2"/>
+                  <path stroke="#3c3259" stroke-width=".6" d="M23.2 24h2.6m-2.4 4h2.4m-2.2 4h2.2"/>
+                  <!-- Main tapered body clipped cleanly -->
+                  <g clip-path="url(#sf-pyr-clip)">
+                    <path fill="#fff0cf" d="M12.5 44 20 8.5V44Z"/>
+                    <path fill="#625587" d="M20 8.5V44h7.5Z"/>
+                    <!-- Floor bands -->
+                    <g stroke="#d5b892" stroke-width=".65">
+                      <path d="M16 16h4M15.2 20h4.8M14.4 24h5.6M13.6 28h6.4M12.8 32h7.2M12.2 36h7.8"/>
+                    </g>
+                    <g stroke="#443966" stroke-width=".65">
+                      <path d="M20 16h4M20 20h4.8M20 24h5.6M20 28h6.4M20 32h7.2M20 36h7.8"/>
+                    </g>
+                    <!-- Center vertical arris -->
+                    <path stroke="#e8cfa8" stroke-width=".5" d="M20 8.5V44"/>
+                  </g>
+                  <!-- Subtle base cap on spire -->
+                  <path stroke="#f7e3bd" stroke-width=".8" d="M18.9 10.6h2.2"/>
+                </g>
+                <!-- Salesforce Tower -->
+                <g clip-path="url(#sf-tower-clip)">
+                  <rect x="38" y="5" width="13" height="39" fill="url(#sf-tower)"/>
+                  <!-- Glowing LED crown -->
+                  <path fill="#daf0ff" d="M38 6h13v3.8Q44.5 8.5 38 9.8Z"/>
+                  <path fill="#ffffff" fill-opacity=".55" d="M38 6.4h6.5v3.1L38 9.6Z"/>
+                  <path stroke="#6c94cb" stroke-width=".6" d="M38.5 10.2Q44.5 9.2 50.5 10.2"/>
+                  <!-- Fine glass curtain-wall mullions -->
+                  <g stroke="#dcefff" stroke-opacity=".35" stroke-width=".55">
+                    <path d="M41.3 9.5V43M43.2 9.2V43M45.8 9.2V43M47.7 9.5V43"/>
+                  </g>
+                  <!-- Delicate horizontal floor grid -->
+                  <g stroke="#2a3a66" stroke-opacity=".28" stroke-width=".6">
+                    <path d="M38 13.5h13M38 17h13M38 20.5h13M38 24h13M38 27.5h13M38 31h13M38 34.5h13M38 38h13"/>
+                  </g>
+                  <!-- Crisp sunset rim highlight on left curve -->
+                  <path fill="none" stroke="#ffe5c4" stroke-opacity=".55" stroke-width=".9" d="M40.8 8.3C39.5 14 39.1 28 39.2 42"/>
+                </g>
+                <path fill="#363969" d="M4 46V36h5v-5h5v10h7v-5h7v-6h7v9h5v-5h11v-6h5v8h4v10Z"/>
+                <path stroke="#ffcd77" stroke-width="2.5" d="M7 40h3m14 0h2m4-6h3m-3 5h3"/>
+                <path fill="url(#sf-bay)" d="M4 46h56Q32 72 4 46Z"/>
+                <path class="sf-ripples" stroke="#d8f9ff" stroke-width="2" stroke-linecap="round" d="M12 49h9m4 0h7m-14 4h9"/>
+              </svg>
+              <span class="icon mark brand lindy"></span></span
+            ><span class="position"><strong>Lindy</strong><span>Software Engineer Intern</span></span
+            ><span class="dates">Jun – Aug ’26</span
+            ></a
+          >
+          <a class="line" id="meta" href="/?experience=meta"
+            ><span class="souvenir" aria-hidden="true">
+              <svg viewBox="0 0 64 64">
+                <defs>
+                  <linearGradient id="rack" x2=".2" y2="1">
+                    <stop stop-color="#a9ceff"/><stop offset="1" stop-color="#7296f5"/>
+                  </linearGradient>
+                </defs>
+                <path fill="#b2d7ff" stroke="white" stroke-width="7" paint-order="stroke"
+                  d="M7 16Q7 13 9.5 11.7L20 6Q22 4.9 25 5.3L54 8.8Q57 9.2 57 12V47Q57 49 55 50.3L45 57Q43 58.7 40 58L10 54.36Q7 54 7 51Z"/>
+                <path fill="#819deb"
+                  d="M40 21Q40 18 43 16.5L53.5 10Q57 8.2 57 12V47Q57 49 55 50.3L45 57Q43 58.7 40 58Z"/>
+                <g transform="matrix(1 .12 0 1 7 13)">
+                  <rect width="37" height="41" rx="3" fill="url(#rack)"/>
+                  <path stroke="#273b71" stroke-width="10" stroke-linecap="round" d="M7 8h23M7 20h23M7 32h23"/>
+                  <path stroke="#829de0" stroke-width="3" stroke-linecap="round" d="M8 8h8M8 20h8M8 32h8"/>
+                  <g class="lights" fill="#5ffdd2">
+                    <circle cx="25" cy="8" r="2.6"/><circle cx="25" cy="20" r="2.6"/><circle cx="25" cy="32" r="2.6"/>
+                  </g>
+                </g>
+                <path stroke="#526ac1" stroke-width="2" d="M47 23l7-4m-7 9 7-4m-7 9 7-4"/>
+              </svg>
+              <span class="icon mark brand meta-logo"></span></span
+            ><span class="position"><strong>Meta</strong><span>Production Engineer Fellow</span></span
+            ><span class="dates">Jun – Sep ’26</span
+            ></a
+          >
+          <a class="line" id="bonterra" href="/?experience=bonterra"
+            ><span class="souvenir" aria-hidden="true">
+              <svg viewBox="0 0 64 64">
+                <defs>
+                  <linearGradient id="giving" x2=".2" y2="1">
+                    <stop stop-color="#ff819c"/><stop offset="1" stop-color="#ed3668"/>
+                  </linearGradient>
+                </defs>
+                <g class="heart">
+                  <path fill="url(#giving)" stroke="white" stroke-width="6" stroke-linejoin="round" d="M32 44C-12 19 16-7 32 11 48-7 76 19 32 44Z"/>
+                  <path fill="none" stroke="#ffdae2" stroke-width="3.5" stroke-linecap="round" d="M17 20q0-5 5-6"/>
+                </g>
+                <g fill="#ffbf8d" stroke="white" stroke-width="6" stroke-linejoin="round" paint-order="stroke">
+                  <path d="M17 58v-5L6 43Q4 41 4 38L3 26q3-7 7 0l4 11q0-7 6-3l10 11v13Z"/>
+                  <path d="M47 58v-5l11-10q2-2 2-5l1-12q-3-7-7 0l-4 11q0-7-6-3L34 45v13Z"/>
+                </g>
+                <path stroke="#ec8d67" stroke-width="2.5" stroke-linecap="round" d="m14 37 8 8m28-8-8 8"/>
+                <rect x="14" y="52" width="17" height="7" rx="2" stroke="white" stroke-width="6" paint-order="stroke" fill="#e9628a"/>
+                <rect x="33" y="52" width="17" height="7" rx="2" stroke="white" stroke-width="6" paint-order="stroke" fill="#e9628a"/>
+              </svg>
+              <span class="icon mark brand bonterra"></span></span
+            ><span class="position"><strong>Bonterra</strong><span>R&amp;D Engineer Intern</span></span
+            ><span class="dates">Jun – Aug ’25</span
+            ></a
+          >
+          <a class="line" id="todd" href="/?experience=todd"
+            ><span class="souvenir" aria-hidden="true">
+              <svg class="tractor" viewBox="0 0 64 64">
+                <defs>
+                  <linearGradient id="harvest" x2="0" y2="1">
+                    <stop stop-color="#ffdf64"/><stop offset="1" stop-color="#ffab1f"/>
+                  </linearGradient>
+                </defs>
+                <path fill="#a76a3c" stroke="white" stroke-width="6" paint-order="stroke" d="M21 53Q33 49 46 53L59 50 61 58Q40 62 21 57Z"/>
+                <path fill="white" d="M38 12h18v19H38Z"/>
+                <circle cx="56" cy="12" r="7.5" fill="url(#harvest)" stroke="white" stroke-width="6" paint-order="stroke"/>
+                <g class="farm-engine">
+                <path fill="white" stroke="white" stroke-width="8" stroke-linejoin="round" d="M5.5 9.5h29l7.5 5.5h3v12h12.5v19.5h-52Z"/>
+                <g class="exhaust" stroke="white" stroke-width="5" paint-order="stroke">
+                  <circle cx="43" cy="12" r="2.6" fill="#84919b"/>
+                  <path fill="#acb9c3" d="M36 8a3.6 3.6 0 1 1 1-7 4.3 4.3 0 0 1 8 3 3 3 0 0 1-5 3Q38 9 36 8Z"/>
+                </g>
+                <path stroke="#44545b" stroke-width="4" stroke-linecap="round" d="M43 31V19"/>
+                <path fill="#71be50" d="M9 44V13h23l5 14h16q5 0 5 5v12Z"/>
+                <path fill="#347c46" d="M13 14h18l3 16H13zm-6 26h50v5H7z"/>
+                <rect x="6" y="9" width="29" height="7" rx="3" fill="#348246"/>
+                <path fill="#c4effa" d="M16 17h12l3 11H16Z"/>
+                <path stroke="#f9e064" stroke-width="4" d="M32 33h26"/>
+                <g fill="#38464a" stroke="white" stroke-width="6" paint-order="stroke">
+                  <circle cx="18" cy="42" r="13"/><circle cx="49" cy="46" r="9"/>
+                </g>
+                <circle class="tread" cx="18" cy="42" r="12" fill="none" stroke="#26353c" stroke-width="3.8" stroke-dasharray="4 3.54"/>
+                <g fill="url(#harvest)"><circle cx="18" cy="42" r="8"/><circle cx="49" cy="46" r="5"/></g>
+                <circle cx="18" cy="42" r="3" fill="#a56a25"/>
+                </g>
+                <g class="grass">
+                  <path fill="#549431" stroke="white" stroke-linejoin="round" stroke-width="5" paint-order="stroke" d="M52 58Q53 52 59 50L62 38Q66 42 64 50L70 46Q69 55 62 58Z"/>
+                  <path fill="#92c937" d="M59 58Q58 51 55 49Q60 49 61 54Q62 50 67 49L62 58Z"/>
+                </g>
+                <path fill="#72b339" d="M31 57Q33 51 38 50L36 55 44 53 41 58Z"/>
+                <g class="soil" fill="#975c31">
+                  <circle cx="36.5" cy="46.5" r="1.9"/>
+                  <circle cx="32" cy="50.5" r="1.3"/>
+                </g>
+              </svg>
+              <span class="icon mark brand todd"></span></span
+            ><span class="position"
+              ><strong>Todd Agriscience</strong><span>Software Engineer Intern</span></span
+            ><span class="dates">Mar – Aug ’25</span
+            ></a
+          >
+          <a class="line" id="tensorstax" href="/?experience=tensorstax"
+            ><span class="souvenir" aria-hidden="true">
+              <svg class="database" viewBox="0 0 64 64">
+                <defs>
+                  <linearGradient id="db-steel">
+                    <stop stop-color="#326bbf"/><stop offset=".35" stop-color="#59a8f6"/>
+                    <stop offset="1" stop-color="#3056b1"/>
+                  </linearGradient>
+                  <g id="db-layer">
+                    <path fill="url(#db-steel)" stroke="white" stroke-width="8" paint-order="stroke"
+                      d="M9 14a23 8 0 0 1 46 0v11a23 8 0 0 1-46 0Z"/>
+                    <ellipse cx="32" cy="14" rx="23" ry="8" fill="#98d9ff"/>
+                    <path d="M17 14q4-4 15-4" stroke="#e6f9ff" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+                  </g>
+                </defs>
+                <use href="#db-layer" y="26"/>
+                <use class="db-middle" href="#db-layer" y="13"/>
+                <use class="db-top" href="#db-layer"/>
+              </svg>
+              <span class="icon mark brand tensorstax"></span></span
+            ><span class="position"><strong>TensorStax</strong><span>Software Engineer Intern</span></span
+            ><span class="dates">May – Jun ’25</span
+            ></a
+          >
+          <span class="mini-cooper" aria-hidden="true">
+            <svg viewBox="0 0 28 16" width="21" height="12">
+              <!-- Subtle side mirrors -->
+              <ellipse cx="18.2" cy="1.8" rx="1.4" ry="1.1" fill="#15462b"/>
+              <ellipse cx="18.2" cy="14.2" rx="1.4" ry="1.1" fill="#15462b"/>
+              <!-- British Racing Green body (facing +X) -->
+              <rect x="1.5" y="2.2" width="24.5" height="11.6" rx="4.2" fill="#1f633c" stroke="#133d25" stroke-width="0.9"/>
+              <!-- White Mini bonnet racing stripes -->
+              <rect x="19.5" y="4.9" width="5.8" height="1.55" rx="0.5" fill="#f8fafc"/>
+              <rect x="19.5" y="9.55" width="5.8" height="1.55" rx="0.5" fill="#f8fafc"/>
+              <!-- Tinted glass cabin -->
+              <rect x="5" y="3.5" width="14.5" height="9" rx="2.6" fill="#202a36"/>
+              <!-- Crisp white Mini roof -->
+              <rect x="6.8" y="4.3" width="10.2" height="7.4" rx="2.1" fill="#f8fafc"/>
+              <rect x="7.6" y="5.1" width="8.6" height="5.8" rx="1.5" fill="#ffffff"/>
+              <!-- Warm round headlights (front = +X) -->
+              <circle cx="25" cy="4.8" r="1.25" fill="#fef08a"/>
+              <circle cx="25" cy="11.2" r="1.25" fill="#fef08a"/>
+              <!-- Red taillights (rear = -X) -->
+              <rect x="1.4" y="4" width="1.1" height="2.4" rx="0.5" fill="#ef4444"/>
+              <rect x="1.4" y="9.6" width="1.1" height="2.4" rx="0.5" fill="#ef4444"/>
+            </svg>
+          </span>
+        </div>
+      </section>
+      <section class="closing" aria-labelledby="closing-title">
+        <div class="section-title"><h2 id="closing-title">Closing</h2></div>
+        <p>
+          At UCLA, I lead development teams at
+          <a class="inline-org" id="hack" href="/?experience=hack"><span class="inline-sticker" aria-hidden="true">
+              <span class="souvenir">
+                <svg class="hack-shop" viewBox="0 0 64 64">
+                  <defs>
+                    <linearGradient id="hack-screen" x2="0.2" y2="1">
+                      <stop stop-color="#1e2942"/><stop offset="1" stop-color="#35466e"/>
+                    </linearGradient>
+                    <linearGradient id="hack-shell" x2="0" y2="1">
+                      <stop stop-color="#edf2f7"/><stop offset="1" stop-color="#cbd5e1"/>
+                    </linearGradient>
+                  </defs>
+                  <!-- Clean die-cut laptop silhouette (no awning, no </> brackets) -->
+                  <path fill="url(#hack-shell)" stroke="white" stroke-width="7" stroke-linejoin="round" paint-order="stroke"
+                    d="M11 16a5 5 0 0 1 5-5h32a5 5 0 0 1 5 5v26l6 7q0 5-5 5H10q-5 0-5-5l6-7Z"/>
+                  <!-- Bezel + screen -->
+                  <rect x="13" y="13.5" width="38" height="27" rx="3" fill="#131c31"/>
+                  <rect x="15" y="15.5" width="34" height="23" rx="1.8" fill="url(#hack-screen)"/>
+                  <!-- Window dots + clean soft bars -->
+                  <g class="hack-ui">
+                    <circle cx="19" cy="19.5" r="1.3" fill="#ff7b72"/>
+                    <circle cx="23" cy="19.5" r="1.3" fill="#ffd866"/>
+                    <circle cx="27" cy="19.5" r="1.3" fill="#72f2a2"/>
+                    <rect x="18.5" y="24" width="14" height="2.4" rx="1.2" fill="#c792ea"/>
+                    <rect x="21.5" y="28.5" width="21" height="2.4" rx="1.2" fill="#82aaff" opacity=".88"/>
+                    <rect x="21.5" y="33" width="12" height="2.4" rx="1.2" fill="#72ffd8" opacity=".85"/>
+                  </g>
+                  <!-- Base + trackpad notch -->
+                  <path fill="#e2e8f0" d="M11 42h42l6 7H5Z"/>
+                  <path fill="#94a3b8" d="M5 49h54q0 5-5 5H10q-5 0-5-5Z"/>
+                  <rect x="25" y="45" width="14" height="2.5" rx="1.2" fill="#94a3b8"/>
+                </svg>
+                <span class="icon mark brand hack"></span>
+              </span>
+            </span><strong>ACM Hack</strong><span class="org-tip" role="tooltip"><strong>ACM Hack</strong><span>Software Dev Team Lead</span></span></a>
+          and
+          <a class="inline-org" id="explore" href="/?experience=explore"><span class="inline-sticker" aria-hidden="true">
+              <span class="souvenir">
+                <svg class="explore-scope" viewBox="0 0 64 64">
+                  <defs>
+                    <linearGradient id="scope-body" x2="0" y2="1">
+                      <stop stop-color="#74edcf"/><stop offset=".45" stop-color="#22bcae"/><stop offset="1" stop-color="#08868c"/>
+                    </linearGradient>
+                    <path id="scope-legs" d="M13 57 27 33l14 24M27 34v18"/>
+                  </defs>
+                  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+                    <use href="#scope-legs" stroke="white" stroke-width="11"/>
+                    <use href="#scope-legs" stroke="#344665" stroke-width="5"/>
+                  </g>
+                  <g class="scope-tube">
+                    <g transform="rotate(-26 27 30)">
+                      <path fill="#344665" stroke="white" stroke-width="7" paint-order="stroke" stroke-linejoin="round"
+                        d="M3 26h9v-3h10v-2l27-3v24l-27-3v-2H12v-3H3Z"/>
+                      <rect x="10" y="23" width="16" height="14" rx="2" fill="#ffb942"/>
+                      <rect x="3" y="24" width="5" height="12" rx="2" fill="#314465"/>
+                      <path fill="url(#scope-body)" d="M19 22l28-4v24l-28-4Z"/>
+                      <path stroke="#a8ffe3" stroke-width="2.4" stroke-linecap="round" d="m24 25 15-2"/>
+                      <rect x="42" y="18" width="5" height="24" rx="1.5" fill="#ffd25a"/>
+                      <rect x="46" y="17" width="6" height="26" rx="2.5" fill="#293e61"/>
+                    </g>
+                  </g>
+                  <circle cx="27" cy="34" r="5" fill="#263858"/>
+                  <circle cx="27" cy="34" r="2.6" fill="#ffcc57"/>
+                  <path class="scope-star" fill="#ffba22" stroke="white" stroke-width="5" stroke-linejoin="round" paint-order="stroke"
+                    d="M56 1Q57 9 64 10 57 11 56 19 55 11 48 10 55 9 56 1Z"/>
+                </svg>
+                <span class="icon mark brand explore"></span>
+              </span>
+            </span><strong>exploretech.la</strong><span class="org-tip" role="tooltip"><strong>exploretech.la</strong><span>Software Dev Team Lead</span></span></a>,
+          and build software for nonprofits through
+          <a class="inline-org" id="blueprint" href="/?experience=blueprint"><span class="inline-sticker" aria-hidden="true">
+              <span class="souvenir">
+                <svg class="blueprint-plan" viewBox="0 0 64 64">
+                  <defs>
+                    <linearGradient id="plan-paper" x2=".3" y2="1">
+                      <stop stop-color="#55b8ff"/><stop offset="1" stop-color="#3363dc"/>
+                    </linearGradient>
+                    <linearGradient id="plan-roll">
+                      <stop stop-color="#559afa"/><stop offset=".4" stop-color="#8cd5ff"/><stop offset="1" stop-color="#3981e9"/>
+                    </linearGradient>
+                  </defs>
+                  <path fill="url(#plan-paper)" stroke="white" stroke-width="7" paint-order="stroke" stroke-linejoin="round"
+                    d="M5 11Q5 5 11 5t6 6h36v42H17q0 4-6 4t-6-5Z"/>
+                  <path stroke="#c8efff" stroke-opacity=".48" stroke-width="1" d="M17 18h36M17 26h36M17 34h36M17 42h36M24 11v42M32 11v42M40 11v42M48 11v42"/>
+                  <path fill="url(#plan-roll)" d="M5 11a6 6 0 0 1 12 0v42H5Z"/>
+                  <ellipse cx="11" cy="53" rx="6" ry="4.5" fill="#a9deff"/>
+                  <ellipse cx="11" cy="53" rx="3.4" ry="2.2" fill="#2459b9"/>
+                  <g fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="m21 31 11-10 11 10m-19-2v12h16V29"/>
+                    <path class="plan-door" d="M30 41v-7h5v7"/>
+                  </g>
+                  <g class="plan-pencil">
+                    <g transform="translate(2.5 -2.5) rotate(33 43 39)">
+                      <path fill="#ffcd45" stroke="white" stroke-width="5" stroke-linejoin="round" paint-order="stroke" d="M38.5 32V5a4.5 4.5 0 0 1 9 0v27L43 40Z"/>
+                      <path fill="#f79924" d="M44 10h3.5v22H44Z"/>
+                      <path fill="#ff736b" d="M38.5 8V5a4.5 4.5 0 0 1 9 0v3Z"/>
+                      <path stroke="#647495" stroke-width="3" d="M38.5 9h9"/>
+                      <path fill="#ffe2b4" d="M38.5 32h9L43 40Z"/>
+                      <path fill="#253354" d="M41 36.5h4L43 40Z"/>
+                    </g>
+                  </g>
+                </svg>
+                <span class="icon mark brand blueprint"></span>
+              </span>
+            </span><strong>LA Blueprint</strong><span class="org-tip" role="tooltip"><strong>LA Blueprint</strong><span>Software Developer</span></span></a>.
+        </p>
+        <p>
+          Outside of software, I enjoy lifting, playing with my
+          <button type="button" class="dog-link" aria-label="Show photos of my dog, King"><strong>dog</strong><span class="dog-fan" aria-hidden="true"><span class="dog-card dog-card-l"><img src="/assets/images/king/king-11.webp" alt="" loading="lazy" decoding="async" style="object-position: 56% 36%" /></span><span class="dog-card dog-card-c"><img src="/assets/images/king/king-01.webp" alt="" loading="lazy" decoding="async" style="object-position: 48% 52%" /></span><span class="dog-card dog-card-r"><img src="/assets/images/king/king-04.webp" alt="" loading="lazy" decoding="async" style="object-position: 50% 42%" /></span></span></button>,
+          and trying new food.
+        </p>
+      </section>
+      <footer>
+        <div class="section-title"><h2>Connect</h2></div>
+        <div class="contacts">
+          <a class="line" href="mailto:bentgarcia05@gmail.com">
+            <span class="icon mark" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="5" width="18" height="14" rx="2.5" />
+                <path d="m3.5 7 8.5 6 8.5-6" />
+              </svg>
+            </span>
+            <span class="position"><strong>bentgarcia05@gmail.com</strong><span>Email</span></span>
+            <span class="contact-action contact-copy" aria-hidden="true">
+              <svg class="copy-glyph" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="9" y="9" width="11" height="11" rx="2" />
+                <path d="M5 15V6a2 2 0 0 1 2-2h9" />
+              </svg>
+              <svg class="tick-glyph" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                <path class="copy-tick" pathLength="1" d="m5 12.5 4.5 4.5L19 7.5" />
+              </svg>
+            </span>
+          </a>
+          <a class="line" href="https://github.com/bgar324" target="_blank" rel="noopener">
+            <span class="icon mark" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+                <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z" />
+              </svg>
+            </span>
+            <span class="position"><strong>bgar324</strong><span>GitHub</span></span>
+            <svg class="contact-action contact-ext" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M7 17 17 7M9 7h8v8" />
+            </svg>
+          </a>
+          <a class="line" href="https://www.linkedin.com/in/btgarcia05/" target="_blank" rel="noopener">
+            <span class="icon mark" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+                <path d="M19 3A2 2 0 0 1 21 5v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77Z" />
+              </svg>
+            </span>
+            <span class="position"><strong>btgarcia05</strong><span>LinkedIn</span></span>
+            <svg class="contact-action contact-ext" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M7 17 17 7M9 7h8v8" />
+            </svg>
+          </a>
+          <a class="line" href="/resume.pdf" target="_blank" rel="noopener">
+            <span class="icon mark" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8Z" />
+                <path d="M14 3v5h5M9 13h6M9 17h4" />
+              </svg>
+            </span>
+            <span class="position"><strong>resume.pdf</strong><span>Résumé</span></span>
+            <svg class="contact-action contact-ext" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M7 17 17 7M9 7h8v8" />
+            </svg>
+          </a>
+        </div>
+      </footer>
+    </main>
+    <div class="coast" id="santa-monica">
+      <div class="shore-paint">
+        <img class="daylight" src="/assets/images/portfolio/santa-monica-day.webp" alt="Santa Monica Pier, the Ferris wheel and palms beside the Pacific" width="2400" height="360" />
+        <img class="moonlight" src="/assets/images/portfolio/santa-monica-night.webp" alt="" width="2400" height="360" />
+        <img class="dusk" src="/assets/images/portfolio/santa-monica-dusk.webp" alt="" width="2400" height="360" />
+      </div>
+      <svg viewBox="0 0 600 180" aria-hidden="true">
+        <defs>
+          <clipPath id="horizon"><rect width="600" height="104"/></clipPath>
+        </defs>
+        <g clip-path="url(#horizon)">
+          <image class="sun" href="/assets/images/portfolio/coast-sun.webp" x="116" y="18" width="80" height="80"/>
+          <image class="moon" href="/assets/images/portfolio/coast-moon.webp" x="116" y="18" width="80" height="80"/>
+        </g>
+        <g class="stars" fill="#fff5cd"></g>
+      </svg>
+      <button type="button" aria-label="Dark mode" aria-pressed="false"></button>
+    </div>
+    <dialog class="sheet" id="article" aria-labelledby="article-title">
+      <header>
+        <div class="sheet-bar">
+          <div class="identity" id="article-title" tabindex="-1" role="heading" aria-level="1"></div>
+          <button type="button" aria-label="Close article">
+            <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
+              <path d="M3.5 3.5l9 9m-9 0 9-9" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+            </svg>
+          </button>
+        </div>
+      </header>
+      <main id="reader" hidden></main>
+    </dialog>
+    <dialog class="sheet" id="experience" aria-labelledby="company-name">
+      <header>
+        <div class="sheet-bar">
+          <div class="sheet-company" tabindex="-1"></div>
+          <a class="visit" target="_blank" rel="noopener" aria-label="Visit organization website">
+            <span>Visit</span>
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M6 18 18 6M8.25 6H18v9.75" />
+            </svg>
+          </a>
+          <button type="button" aria-label="Close experience">
+            <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
+              <path d="M3.5 3.5l9 9m-9 0 9-9" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+            </svg>
+          </button>
+        </div>
+      </header>
+      <div class="sheet-content"></div>
+    </dialog>
+  </body>
+</html>
