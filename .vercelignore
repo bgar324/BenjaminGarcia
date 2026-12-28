@@ -12,10 +12,10 @@ node_modules
 package.json
 package-lock.json
 scripts/test-navigation.mjs
-.claude/
-explortech/
-hack/
-videos/
+/.claude/
+/explortech/
+/hack/
+/videos/
 /demos/*
 !/demos/annie.mp4
 !/demos/logit.mp4
