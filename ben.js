@@ -1,7 +1,7 @@
 import { entries, player } from "./preview.js?v=4";
-import { setupReader } from "./preview-reader.js?v=17";
+import { setupReader } from "./preview-reader.js?v=18";
 import { policyFigures } from "./ben-policyc.js?v=3";
-import { setupExperience } from "./ben-experience.js?v=27";
+import { setupExperience } from "./ben-experience.js?v=28";
 import { setupLivingMarks } from "./ben-living-marks.js?v=16";
 import { lindyStory } from "./ben-lindy.js?v=3";
 

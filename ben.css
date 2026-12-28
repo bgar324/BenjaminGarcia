@@ -1566,7 +1566,7 @@ html:has(.sheet[open]) {
   @keyframes shade-out { to { opacity: 0; } }
   .sheet > header {
     padding-top: env(safe-area-inset-top);
-    touch-action: pan-x pinch-zoom;
+    touch-action: none;
     -webkit-user-select: none;
     user-select: none;
   }

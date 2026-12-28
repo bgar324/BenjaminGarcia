@@ -8,57 +8,81 @@ export function enableSheetDrag(sheet, dismiss) {
   header.addEventListener("dragstart", event => {
     if (phone.matches) event.preventDefault();
   });
-  header.addEventListener("pointerdown", event => {
-    if (!event.isPrimary || event.button !== 0) return;
+  function begin(point, time, touch) {
+    if (drag?.touch || drag?.active) return;
     suppressClick = false;
     if (!phone.matches || sheet.classList.contains("closing-sheet")) return;
     drag = {
-      id: event.pointerId, x: event.clientX, y: event.clientY,
-      lastY: event.clientY, time: event.timeStamp, speed: 0, active: false,
+      touch, id: touch ? point.identifier : point.pointerId,
+      x: point.clientX, y: point.clientY,
+      lastY: point.clientY, time, speed: 0, active: false,
     };
-  });
+  }
 
-  header.addEventListener("pointermove", event => {
-    if (drag?.id !== event.pointerId) return;
-    const dy = event.clientY - drag.y;
+  function move(point, time) {
+    const dy = point.clientY - drag.y;
     if (!drag.active) {
-      if (Math.abs(dy) < 6) return;
-      if (dy < 0 || Math.abs(event.clientX - drag.x) > dy) {
-        drag = null;
-        return;
-      }
-      // Leave taps on links and buttons alone until a downward pull is clear.
-      header.setPointerCapture(event.pointerId);
+      if (dy < 5 || Math.abs(point.clientX - drag.x) > dy) return;
+      if (!drag.touch) header.setPointerCapture(drag.id);
       drag.active = suppressClick = true;
       drag.top = sheet.getBoundingClientRect().top;
       sheet.classList.add("pulled", "dragging");
     }
-    const dt = event.timeStamp - drag.time;
+    const dt = time - drag.time;
     if (dt > 0) {
-      drag.speed = (event.clientY - drag.lastY) / dt;
-      drag.lastY = event.clientY;
-      drag.time = event.timeStamp;
+      drag.speed = (point.clientY - drag.lastY) / dt;
+      drag.lastY = point.clientY;
+      drag.time = time;
     }
     sheet.style.transform = `translate3d(0, ${Math.max(0, drag.top + dy)}px, 0)`;
-  });
+  }
 
-  function release(event) {
-    if (event.type === "lostpointercapture" && event.target !== header) return;
-    if (drag?.id !== event.pointerId) return;
+  function release(point, time, cancelled) {
     const pull = drag;
     drag = null;
     if (!pull.active) return;
-    const distance = event.clientY - pull.y;
-    const flick = distance > 30 && pull.speed > 0.65 && event.timeStamp - pull.time < 80;
+    const distance = point.clientY - pull.y;
+    const flick = distance > 30 && pull.speed > 0.65 && time - pull.time < 80;
     sheet.classList.remove("dragging");
-    if (event.type === "pointerup" && (distance > Math.min(140, innerHeight * .18) || flick)) {
+    if (!cancelled && (distance > Math.min(140, innerHeight * .18) || flick)) {
       dismiss();
     } else {
       sheet.style.removeProperty("transform");
     }
   }
-  for (const type of ["pointerup", "pointercancel", "lostpointercapture"])
-    header.addEventListener(type, release);
+
+  // WebKit can drop pointer capture while a finger is still down. Touch events
+  // stay on their original target, even as the header moves under the finger.
+  header.addEventListener("touchstart", event => {
+    if (event.touches.length === 1) begin(event.changedTouches[0], event.timeStamp, true);
+  }, { passive: true });
+  function trackTouch(event) {
+    if (!drag?.touch) return;
+    const finger = Array.from(event.changedTouches).find(t => t.identifier === drag.id);
+    if (!finger) return;
+    if (event.type === "touchmove") {
+      move(finger, event.timeStamp);
+      if (drag.active && event.cancelable) event.preventDefault();
+    } else {
+      release(finger, event.timeStamp, event.type === "touchcancel");
+    }
+  }
+  header.addEventListener("touchmove", trackTouch, { passive: false });
+  header.addEventListener("touchend", trackTouch);
+  header.addEventListener("touchcancel", trackTouch);
+
+  header.addEventListener("pointerdown", event => {
+    if (event.pointerType !== "touch" && event.isPrimary && event.button === 0)
+      begin(event, event.timeStamp, false);
+  });
+  function trackPointer(event) {
+    if (!drag || drag.touch || drag.id !== event.pointerId) return;
+    if (event.type === "lostpointercapture" && event.target !== header) return;
+    if (event.type === "pointermove") move(event, event.timeStamp);
+    else release(event, event.timeStamp, event.type !== "pointerup");
+  }
+  for (const type of ["pointermove", "pointerup", "pointercancel", "lostpointercapture"])
+    header.addEventListener(type, trackPointer);
   header.addEventListener("click", event => {
     if (!suppressClick || !event.detail) return;
     event.preventDefault();

@@ -1,4 +1,4 @@
-import { openSheet, closeSheet, enableSheetDrag } from "./sheet-motion.js?v=2";
+import { openSheet, closeSheet, enableSheetDrag } from "./sheet-motion.js?v=3";
 
 // Reuse the original project essays and diagrams without loading their page shell.
 const essays = new Map();

@@ -1,5 +1,5 @@
 import { examples } from "./ben-examples.js?v=4";
-import { openSheet, closeSheet, enableSheetDrag } from "./sheet-motion.js?v=2";
+import { openSheet, closeSheet, enableSheetDrag } from "./sheet-motion.js?v=3";
 
 const researchSlides = "https://docs.google.com/presentation/d/1Mn7j3xzLRfucCns8KI3s4tnWP8iLHARsdyeuJLJgjqY/preview";
 const aiMusicSlides = "https://docs.google.com/presentation/d/1uOOyRt68oe2vGLUvRXieuuiPVR2yMrdOMaueVZBgDp8/preview";

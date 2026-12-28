@@ -98,6 +98,50 @@ test("phone sheets slide both ways and respect reduced motion", async t => {
   assert.deepEqual(await page.evaluate(() => window.slides), []);
 });
 
+test("a touch pull stays attached through pointer capture loss until the finger lifts", async t => {
+  if (browser.browserType().name() !== "chromium") return t.skip("Uses Chromium touch input");
+  const page = await browser.newPage({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+  t.after(() => page.close());
+  const cdp = await page.context().newCDPSession(page);
+  await page.goto(base + "/?experience=meta");
+  const sheet = page.locator("#experience[open]");
+  await sheet.evaluate(el => Promise.all(el.getAnimations().map(a => a.finished)));
+  await sheet.evaluate(el => {
+    el.scrollTop = 100;
+    const header = el.querySelector("header");
+    header.addEventListener("pointerdown", event => {
+      header.dataset.pointer = event.pointerId;
+    });
+  });
+  const box = await sheet.locator(".visit").boundingBox();
+  const touch = (type, dy) => cdp.send("Input.dispatchTouchEvent", {
+    type, touchPoints: dy == null ? [] : [{ x: box.x + 10, y: box.y + 12 + dy }],
+  });
+  await touch("touchStart", 0);
+  for (const dy of [3, 9, 28, 55, 90, 42, 190]) {
+    await touch("touchMove", dy);
+    if (dy < 28) continue; // Chromium filters small moves before its first touchmove.
+    await page.waitForFunction(y => Math.abs(document.querySelector("#experience").getBoundingClientRect().top - y) < 2,
+      dy, { timeout: 1500 });
+    if (dy === 90) {
+      await sheet.locator("header").evaluate(header => {
+        for (const type of ["lostpointercapture", "pointercancel"]) {
+          header.dispatchEvent(new PointerEvent(type, {
+            pointerId: Number(header.dataset.pointer), pointerType: "touch", bubbles: true,
+          }));
+        }
+      });
+      await page.waitForTimeout(350); // Hold longer than the entire snap-back transition.
+      assert.equal((await sheet.boundingBox()).y, dy);
+    }
+  }
+  assert.equal(await sheet.evaluate(el => el.scrollTop), 100);
+  await touch("touchEnd");
+  await sheet.waitFor({ state: "detached", timeout: 2000 });
+  assert.equal(page.url(), base + "/");
+  assert.equal(page.context().pages().length, 1);
+});
+
 test("phone header drags dismiss scrolled sheets and preserve taps after short pulls", async t => {
   const page = await browser.newPage({ viewport: { width: 390, height: 844 }, hasTouch: true });
   t.after(() => page.close());
